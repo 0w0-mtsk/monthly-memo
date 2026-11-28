@@ -1,58 +1,74 @@
 <!DOCTYPE html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8">
-      <title>monthly-memo</title>
-  </head>
-      <body>
-      <h1>monthly-memo</h1>
+<head>
+  <meta charset="UTF-8">
+  <title>monthly-memo</title>
+</head>
+<body>
+  <h1>monthly-memo</h1>
 
-        <h2>次回予定日</h2>
-        <p id="prediction">--</p>
-        <button id="toggleBtn">生理が来た</button>
-        <p id="status"></p>
+  <h2>次回予定日</h2>
+  <p id="prediction">--</p>
 
-        <h2>履歴</h2>
-        <p id="empty">まだ記録がありません</p>
-        <ul id="history"></ul>
+  <button id="toggleBtn">生理が来た</button>
+  <p id="status"></p>
 
-        <script>
-          const btn = document.getElementById('toggleBtn');
-          const statusEl = document.getElementById('status');
-          let records = JSON.parse(localStorage.getItem('records') || '[]');
+  <h2>履歴</h2>
+  <p id="empty">まだ記録がありません</p>
+  <ul id="history"></ul>
 
-          function todayStr() {
-            const d = new Date();
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-          }
+  <script>
+    const btn = document.getElementById('toggleBtn');
+    const statusEl = document.getElementById('status');
+    const historyEl = document.getElementById('history');
+    const emptyEl = document.getElementById('empty');
+    let records = JSON.parse(localStorage.getItem('records') || '[]');
 
-          function isPeriod() {
-            return records.length > 0 && records[records.length - 1].end === null;
-          }
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
-          function draw() {
-            btn.textContent = isPeriod() ? '生理が終わった' : '生理が来た';
-            const last = records[records.length -1];
-            if (!last) {
-              statusEl.textContent = '';
-            } else if (last.end === null) {
-              statusEl.textContent = last.start + 'から生理中';
-            }else {
-              statusEl.textContent = '前回：' + last.start + ' ～ ' + last.end;
-            }
-          }
+    function isPeriod() {
+      return records.length > 0 && records[records.length - 1].end === null;
+    }
 
-          btn.addEventListener('click', function () {
-            if (isPeriod()) {
-              records[records.length - 1].end = todayStr();
-            } else {
-              records.push({ start: todayStr(), end: null});
-            }
-            localStorage.setItem('records', JSON.stringify(records));
-            draw();
-          });
+    function draw() {
+      btn.textContent = isPeriod() ? '生理が終わった' : '生理が来た';
+      const last = records[records.length - 1];
+      if (!last) {
+        statusEl.textContent = '';
+      } else if (last.end === null) {
+        statusEl.textContent = last.start + ' から生理中';
+      } else {
+        statusEl.textContent = '前回：' + last.start + ' 〜 ' + last.end;
+      }
+      emptyEl.style.display = records.length > 0 ? 'none' : '';
+      historyEl.textContent = '';
+      for (let i = records.length - 1; i >= 0; i--) {
+        const r = records[i];
+        const li = document.createElement('li');
+        if (r.end === null) {
+          li.textContent = r.start + ' 〜 （生理中）';
+        } else {
+          const days = (new Date(r.end) - new Date(r.start)) / 86400000 + 1;
+          li.textContent = r.start + ' 〜 ' + r.end + '（' + days + '日間）';
+        }
+        historyEl.appendChild(li);
+      }
+    }
 
-          draw();
-        </script>
-      </body>
-      </html>
+    btn.addEventListener('click', function () {
+      if (isPeriod()) {
+        records[records.length - 1].end = todayStr();
+      } else {
+        records.push({ start: todayStr(), end: null });
+      }
+      localStorage.setItem('records', JSON.stringify(records));
+      draw();
+    });
+
+    draw();
+  </script>
+</body>
+</html>
