@@ -17,7 +17,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    cacher.keys()
+    caches.keys()
     .then((keys) => Promise.all(keys.map((key) => {
       if (key !== CACHE_NAME) return caches.delete(key);
     })))
