@@ -17,10 +17,12 @@
 
         <script>
           const btn = document.getElementById('toggleBtn');
-          let isPeriod = false;
+          let isPeriod = localStorage.getItem('isPeriod') ==='true';
+          btn.textContent = isPeriod ? '生理が終わった' : '生理が来た';
 
           btn.addEventListener('click', function () {
                                isPeriod = !isPeriod;
+          localStorage.setItem('isPeriod',isPeriod);
           btn.textContent = isPeriod ? '生理が終わった' : '生理が来た';
           });
         </script>
