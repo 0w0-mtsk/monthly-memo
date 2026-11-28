@@ -14,6 +14,15 @@
         <h2>履歴</h2>
         <p id="empty">まだ記録がありません</p>
         <ul id="history"></ul>
-        
+
+        <script>
+          const btn = document.getElementById('toggleBtn');
+          let isPeriod = false;
+
+          btn.addEventListener('click, function () {
+                               isPeriod = !isPeriod;
+          btn.textContent = isPeriod ? '生理が終わった' : '生理が来た';
+          });
+        </script>
       </body>
       </html>
