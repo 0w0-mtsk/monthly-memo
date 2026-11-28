@@ -33,7 +33,7 @@
     function addDays(str, n) {
       const d = new Date(str);
       d.setDate(d.getDate() + n);
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0';
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
     function diffDays(a, b) {
@@ -68,7 +68,7 @@
           cycle = Math.round(sum / (records.length -1));
           label = ' (平均' + cycle + '日周期の目安) ';
         }
-        predEl.textContent = addDays(lastStart, cycle) + ' ' + lacel;
+        predEl.textContent = addDays(lastStart, cycle) + ' ' + label;
       }
       emptyEl.style.display = records.length > 0 ? 'none' : '';
       historyEl.textContent = '';
