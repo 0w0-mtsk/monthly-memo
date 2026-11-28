@@ -10,7 +10,7 @@
         <h2>次回予定日</h2>
         <p id="prediction">--</p>
         <button id="toggleBtn">生理が来た</button>
-        <p id"status"></p>
+        <p id="status"></p>
 
         <h2>履歴</h2>
         <p id="empty">まだ記録がありません</p>
@@ -18,17 +18,22 @@
 
         <script>
           const btn = document.getElementById('toggleBtn');
-          const statusEl = document.getElementById('status') || '[]');
+          const statusEl = document.getElementById('status');
+          let records = JSON.parse(localStorage.getItem(records') || '[]');
 
-          function todayStar() {
+          function todayStr() {
             const d = new Date();
             return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          }
+
+          function isPeriod() {
+            return records.length > 0 && records[records.length - 1].end === null;
           }
 
           function draw() {
             btn.textContent = isPeriod() ? '生理が終わった' : '生理が来た';
             const last = records[records.length -1];
-            if (!last {
+            if (!last) {
               statusEl.textContent = '';
             } else if (last.end === null) {
               statusEl.textContent = last.start + 'から生理中';
