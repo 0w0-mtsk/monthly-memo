@@ -1,10 +1,10 @@
-const CHCHE_NAME = 'monthly-memo-v1';
+const CACHE_NAME = 'monthly-memo-v1';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
-  '.icon-512.png'
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -17,6 +17,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
+    cacher.keys()
     .then((keys) => Promise.all(keys.map((key) => {
       if (key !== CACHE_NAME) return caches.delete(key);
     })))
