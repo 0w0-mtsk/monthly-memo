@@ -134,8 +134,8 @@
     draw();
 
     const phaseBgEl = document.getElementById('setPhaseBg');
-    phaseBgEl.checke = settings.phaseBg;
-    phaseBgEl.addEventListener('change', fungtion () {
+    phaseBgEl.checked = settings.phaseBg;
+    phaseBgEl.addEventListener('change', function () {
       settings.phaseBg = phaseBgEl.checked;
       localStorage.setItem('settings', JSON.stringify(settings));
     });
