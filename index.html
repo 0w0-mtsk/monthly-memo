@@ -40,6 +40,9 @@
     const statusEl = document.getElementById('status');
     const historyEl = document.getElementById('history');
     const emptyEl = document.getElementById('empty');
+    const screen Home = document.getElementById('screenHome');
+    const screenCalendar = document.getElementById('screenCalendar');
+    const screenSettings = document.getElementById('screenSettings');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
 
     function todayStr() {
@@ -112,6 +115,14 @@
       draw();
     });
 
+    fungtion show(screen) {
+      screenHome.style.display = screen === 'home' ? '' : 'none';
+      screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
+      screenSettings.style.display = screen === ' settings' ? '' : 'none';
+    }
+
+    shos('home');
+    
     draw();
   </script>
   <script>
