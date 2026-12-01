@@ -122,6 +122,10 @@
     }
 
     show('home');
+
+    document.getElementById('tabHome').addEventListener('click', function() { show('home')});
+    document.getElementById('tabCalendar').addEventListener('click', function() { show('calendar')});
+    document.getElementById('tabSettings').addEventListener('click', function() { show('settings')});
     
     draw();
   </script>
