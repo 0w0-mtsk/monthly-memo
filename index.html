@@ -15,15 +15,24 @@
     <button id="tabSettings">設定</button>
   </nav>
 
-  <h2>次回予定日</h2>
-  <p id="prediction">--</p>
+  <div id="screenHome">
+    <h2>次回予定日</h2>
+    <p id="prediction">--</p>
 
-  <button id="toggleBtn">生理が来た</button>
-  <p id="status"></p>
+    <button id="toggleBtn">生理が来た</button>
+    <p id="status"></p>
+  </div>
 
-  <h2>履歴</h2>
-  <p id="empty">まだ記録がありません</p>
-  <ul id="history"></ul>
+  <div id="screenCalender">
+    <h2>履歴</h2>
+    <p id="empty">まだ記録がありません</p>
+    <ul id="history"></ul>
+  </div>
+
+  <div id="sgreenSettings">
+    <h2>設定</h2>
+    <p>未実装</p>
+  </div>
 
   <script>
     const predEl = document.getElementById('prediction');
