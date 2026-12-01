@@ -46,7 +46,7 @@
     const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
     const screenSettings = document.getElementById('screenSettings');
-    const phaseEl = document.getElementById('ohase');
+    const phaseEl = document.getElementById('phase');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
     let settings = JSON.parse(localStorage.getItem('settings') || '{}');
     if (settings.phaseBg === undefined) settings.phaseBg = true;
@@ -70,7 +70,7 @@
       return records.length > 0 && records[records.length - 1].end === null;
     }
 
-    functiong phaseText() {
+    function phaseText() {
       if (records.length === 0) return '';
       if (isPeriod())return '生理中';
       const last = records[records.length -1];
@@ -78,7 +78,7 @@
       if (records.length >= 2) {
         let sum = 0;
         for (let i = 1; i < records.length; i++) {
-          sum += diffDays(records[i - 1].start, records[i].start;
+          sum += diffDays(records[i - 1].start, records[i].start);
         }
         cycle = Math.round(sum / (records.length -1));
       }
@@ -87,7 +87,7 @@
       if (left < 0) return '生理予定日を過ぎています';
       if (left <= 3) return '生理が近い時期（あと' + left + '日）';
       const ovulation = addDays(next, -14);
-      if (diffDays(obulation, todayStr()) >= 0) return'黄体期（あと' + left + '日）';
+      if (diffDays(ovulation, todayStr()) >= 0) return'黄体期（あと' + left + '日）';
       return '卵胞期（あと' + left + '日）';
     }
 
@@ -131,6 +131,8 @@
         historyEl.appendChild(li);
       }
     }
+
+    phaseEl.textContent = phaseText();
 
     btn.addEventListener('click', function () {
       if (isPeriod()) {
