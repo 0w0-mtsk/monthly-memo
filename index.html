@@ -31,7 +31,9 @@
 
   <div id="screenSettings">
     <h2>設定</h2>
-    <p>未実装</p>
+    <p>
+      <label><input type="checkbox" id="setPhaseBg"> 時期に合わせて背景色を変える</label>
+    </p>
   </div>
 
   <script>
@@ -44,6 +46,8 @@
     const screenCalendar = document.getElementById('screenCalendar');
     const screenSettings = document.getElementById('screenSettings');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
+    let settings = JSON.parse(localStorage.getItem('settings') || '{}');
+    if (settings.phaseBg === undefined) settings.phaseBg = true;
 
     function todayStr() {
       const d = new Date();
@@ -128,6 +132,13 @@
     document.getElementById('tabSettings').addEventListener('click', function() { show('settings')});
     
     draw();
+
+    const phaseBgEl = document.getElementById('setPhaseBg');
+    phaseBgEl.checke = settings.phaseBg;
+    phaseBgEl.addEventListener('change', fungtion () {
+      settings.phaseBg = phaseBgEl.checked;
+      localStorage.setItem('settings', JSON.stringify(settings));
+    });
   </script>
   <script>
     if ('serviceWorker' in navigator) {
