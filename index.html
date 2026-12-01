@@ -130,9 +130,8 @@
         }
         historyEl.appendChild(li);
       }
+      phaseEl.textContent = phaseText();
     }
-
-    phaseEl.textContent = phaseText();
 
     btn.addEventListener('click', function () {
       if (isPeriod()) {
