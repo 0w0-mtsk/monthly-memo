@@ -23,13 +23,13 @@
     <p id="status"></p>
   </div>
 
-  <div id="screenCalender">
+  <div id="screenCalendar">
     <h2>履歴</h2>
     <p id="empty">まだ記録がありません</p>
     <ul id="history"></ul>
   </div>
 
-  <div id="sgreenSettings">
+  <div id="screenSettings">
     <h2>設定</h2>
     <p>未実装</p>
   </div>
@@ -40,7 +40,7 @@
     const statusEl = document.getElementById('status');
     const historyEl = document.getElementById('history');
     const emptyEl = document.getElementById('empty');
-    const screen Home = document.getElementById('screenHome');
+    const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
     const screenSettings = document.getElementById('screenSettings');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
@@ -115,13 +115,13 @@
       draw();
     });
 
-    fungtion show(screen) {
+    function show(screen) {
       screenHome.style.display = screen === 'home' ? '' : 'none';
       screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
-      screenSettings.style.display = screen === ' settings' ? '' : 'none';
+      screenSettings.style.display = screen === 'settings' ? '' : 'none';
     }
 
-    shos('home');
+    show('home');
     
     draw();
   </script>
