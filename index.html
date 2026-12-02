@@ -171,6 +171,25 @@
       phaseEl.textContent = phaseText();
     }
 
+    function phaseColor() {
+      if (records.length === 0) return { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' };
+      if (isPeriod()) return { bg: '#fae7e4', btn: '#e0a198', text: '#5f2721' };
+      let cycle = 28;
+      if ( records.length >= 2) {
+        let sum = 0;
+        for (let i = 1; i < records.length; i++) {
+          sum += diffdays(records[i - 1].start, records[i].start);
+        }
+        cycle = Math.round(sum / (records.length - 1));
+      }
+      const next = addDays(records[records.length - 1].start, cycle);
+      const left = diffDays(todayStr(), next);
+      if (left <= 3) return { bg: '#faecd9', btn: '#e2ac6d', text: '#5f3a14' };
+      const ovulation = addDays(next, -14);
+      if (diffDays(oburation, todayStr()) >= 0) return {bg:'#f9ecc0', btn: '#dbbc52', text: '#54450c' };
+      return { bg: '#e4f0f7', btn: '#9dc3dd', text: '#1f4258' };
+    }
+
     btn.addEventListener('click', function () {
       if (isPeriod()) {
         records[records.length - 1].end = todayStr();
