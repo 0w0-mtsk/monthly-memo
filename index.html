@@ -173,6 +173,7 @@
       document.body.style.background = theme.bg;
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.btn);
     }
 
     function phaseColor() {
