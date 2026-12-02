@@ -95,6 +95,7 @@
     let records = JSON.parse(localStorage.getItem('records') || '[]');
     let settings = JSON.parse(localStorage.getItem('settings') || '{}');
     if (settings.phaseBg === undefined) settings.phaseBg = true;
+    if (settings.theme === undefined) settings.theme = 'yellow';
 
     function todayStr() {
       const d = new Date();
@@ -176,15 +177,25 @@
         historyEl.appendChild(li);
       }
       phaseEl.textContent = phaseText();
-      const theme = settings.phaseBg ? phaseColor() : { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' };
+      const theme = settings.phaseBg ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
       document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.btn);
     }
 
+    const THEMES = {
+      yellow: { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' },
+      pink: { bg: '#fdf2f5', btn: '#c2255c', text: '#ffffff' },
+      blue: { bg: '#eef6fb', btn: '#7fb3d9', text: '#173f57' },
+      green: { bg: '#eff7ee', btn: '#8fbf88', text: '#274d22' }
+    };
+    function baseTheme() {
+      return THEMES[settings.theme] || THEMES.yellow;
+    }
+
     function phaseColor() {
-      if (records.length === 0) return { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' };
+      if (records.length === 0) return baseTheme();
       if (isPeriod()) return { bg: '#fae7e4', btn: '#e0a198', text: '#5f2721' };
       let cycle = 28;
       if ( records.length >= 2) {
@@ -231,6 +242,14 @@
     phaseBgEl.addEventListener('change', function () {
       settings.phaseBg = phaseBgEl.checked;
       localStorage.setItem('settings', JSON.stringify(settings));
+    });
+    
+    const themeEl = document.getElementById('setTheme');
+    themeEl.value = settings.theme;
+    themeEl.addEventListener('change', function() {
+      settings.theme = themeEl.value;
+      localStorage.setItem('settings', JSON.stringify(settings));
+      draw();
     });
   </script>
   <script>
