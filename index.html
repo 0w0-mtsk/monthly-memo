@@ -205,7 +205,7 @@
       if ( records.length >= 2) {
         let sum = 0;
         for (let i = 1; i < records.length; i++) {
-          sum += diffdays(records[i - 1].start, records[i].start);
+          sum += diffDays(records[i - 1].start, records[i].start);
         }
         cycle = Math.round(sum / (records.length - 1));
       }
