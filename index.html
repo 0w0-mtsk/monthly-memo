@@ -190,7 +190,7 @@
       const left = diffDays(todayStr(), next);
       if (left <= 3) return { bg: '#faecd9', btn: '#e2ac6d', text: '#5f3a14' };
       const ovulation = addDays(next, -14);
-      if (diffDays(ovuration, todayStr()) >= 0) return {bg:'#f9ecc0', btn: '#dbbc52', text: '#54450c' };
+      if (diffDays(ovulation, todayStr()) >= 0) return {bg:'#f9ecc0', btn: '#dbbc52', text: '#54450c' };
       return { bg: '#e4f0f7', btn: '#9dc3dd', text: '#1f4258' };
     }
 
