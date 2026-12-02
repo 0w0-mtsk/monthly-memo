@@ -176,15 +176,6 @@
           const days = (new Date(r.end) - new Date(r.start)) / 86400000 + 1;
           li.textContent = r.start + ' 〜 ' + r.end + '（' + days + '日間）';
         }
-        const del = document.createElement('button');
-        del.textContent = '削除';
-        del.addEventListener('click', function() {
-          if (!confirm('この記録を削除しますか？復元はできません。')) return;
-          records.splice(i, 1);
-          localStorage.setItem('records', JSON.stringify(records));
-          draw();
-        });
-        li.appendChild(del);
         historyEl.appendChild(li);
       }
       phaseEl.textContent = phaseText();
