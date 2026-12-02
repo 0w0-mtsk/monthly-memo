@@ -75,6 +75,8 @@
       <option value="pink">ピンク</option>
       <option value="blue">みずいろ</option>
       <option value="green">みどり</option>
+      <option value="purple">むらさき</option>
+      <option value="monotone">モノトーン</option>
       </select>
       <label><input type="checkbox" id="setPhaseBg"> 時期に合わせて背景色を変える</label>
     </p>
@@ -188,7 +190,9 @@
       yellow: { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' },
       pink: { bg: '#fdf2f5', btn: '#c2255c', text: '#ffffff' },
       blue: { bg: '#eef6fb', btn: '#7fb3d9', text: '#173f57' },
-      green: { bg: '#eff7ee', btn: '#8fbf88', text: '#274d22' }
+      green: { bg: '#eff7ee', btn: '#8fbf88', text: '#274d22' },
+      purple: { bg: '#f3eefb', btn: '#a58fd4', text: '#3d2b5c' },
+      monotone: { bg: '#f2f2f2', btn: '#707070', text: '#ffffff' }
     };
     function baseTheme() {
       return THEMES[settings.theme] || THEMES.yellow;
