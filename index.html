@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>monthly-memo</title>
+  <title>yuragi</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <style>
@@ -156,6 +156,7 @@
   </nav>
 
   <div id="screenHome">
+    <h1>yuragi</h1>
     <h2>次回予定日</h2>
     <p id="prediction">--</p>
 
@@ -605,11 +606,11 @@
     document.getElementById('privacyBackBtn').addEventListener('click', function() { show('support'); });
 
     document.getElementById('exportBtn').addEventListener('click', function() {
-      const data = { app: 'monthly-memo', version: 1, records: records, settings: settings };
+      const data = { app: 'yuragi', version: 1, records: records, settings: settings };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'monthly-memo-backup-' + todayStr().replace(/-/g, '') + '.json';
+      a.download = 'yuragi-backup-' + todayStr().replace(/-/g, '') + '.json';
       a.click();
       URL.revokeObjectURL(a.href);
     });
