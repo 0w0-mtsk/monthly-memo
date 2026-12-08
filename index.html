@@ -7,9 +7,17 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <style>
+    @font-face {
+      font-family: 'Yusei Magic';
+      src: url('./yusei-magic.woff2') format('woff2');
+      font-display: swap;
+    }
     :root { --ink: #57430a; --sub: #8a7434; --btn: #ecd27a; }
     body {
-      font-family: sans-serif;
+      font-family: 'Yusei Magic', sans-serif;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
       margin: 0 auto;
       max-width: 480px;
       padding: 24px 16px 80px;
