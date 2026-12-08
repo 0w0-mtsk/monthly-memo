@@ -1,6 +1,6 @@
 {
-  "name": "monthly-memo",
-  "short_name": "monthly-memo",
+  "name": "yuragi",
+  "short_name": "yuragi",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
