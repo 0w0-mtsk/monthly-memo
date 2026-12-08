@@ -459,9 +459,6 @@
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
       setThemeColorMeta(theme.btn);
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: 'theme', themeColor: theme.btn, backgroundColor: theme.bg });
-      }
     }
 
     const THEMES = {
