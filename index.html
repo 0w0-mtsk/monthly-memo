@@ -7,6 +7,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <style>
+    :root { --ink: #6b5510; --sub: #a08c4f; }
     body {
       font-family: sans-serif;
       margin: 0 auto;
@@ -29,12 +30,12 @@
       flex: 1;
       padding: 14px 0;
       font-size: 16px;
-      color: #999999;
+      color: var(--sub);
       background: none;
       border: none;
     }
     nav button.active {
-      color: #222222;
+      color: var(--ink);
       font-weight: bold;
     }
     h1 {
@@ -59,7 +60,7 @@
     }
     .cardTitle {
       font-size: 14px;
-      color: #888888;
+      color: var(--sub);
       margin: 24px 4px 8px;
     }
     .card {
@@ -80,7 +81,7 @@
     }
     .row select {
       font-size: 16px;
-      color: #555555;
+      color: var(--ink);
       border: none;
       background: transparent;
       appearance: none;
@@ -94,7 +95,7 @@
     }
     .row input[type="number"] {
       font-size: 16px;
-      color: #555555;
+      color: var(--ink);
       border: none;
       background: transparent;
       text-align: right;
@@ -102,13 +103,13 @@
       padding: 6px 4px;
     }
     .summary {
-      color: #999999;
+      color: var(--sub);
       font-size: 14px;
       margin-right: 6px;
       white-space: nowrap;
     }
     .chev {
-      color: #c4c4c4;
+      color: var(--sub); opacity: 0.6;
     }
     .row select:disabled, .row input:disabled {
       opacity: 0.4;
@@ -131,7 +132,7 @@
     }
     .note {
       font-size: 13px;
-      color: #888888;
+      color: var(--sub);
       margin: 8px 4px;
     }
     .pageBtn {
@@ -456,18 +457,20 @@
       const theme = settings.colorMode === 'phase' ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
       document.body.style.color = theme.body || theme.text;
+      document.documentElement.style.setProperty('--ink', theme.body || theme.text);
+      document.documentElement.style.setProperty('--sub', theme.sub || '#999999');
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
       setThemeColorMeta(theme.btn);
     }
 
     const THEMES = {
-      yellow: { bg: '#fffdf4', btn: '#ecd27a', text: '#6b5510', body: '#6b5510' },
-      pink: { bg: '#fff7f9', btn: '#f4b8c6', text: '#7a3a4d', body: '#7a3a4d' },
-      blue: { bg: '#f4fafd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75' },
-      green: { bg: '#f5fbf3', btn: '#a9d8a4', text: '#356030', body: '#356030' },
-      purple: { bg: '#f9f5fd', btn: '#c4aee8', text: '#4c3670', body: '#4c3670' },
-      monotone: { bg: '#f8f8f8', btn: '#8a8a8a', text: '#ffffff', body: '#333333' }
+      yellow: { bg: '#fffdf4', btn: '#ecd27a', text: '#6b5510', body: '#6b5510', sub: '#a08c4f' },
+      pink: { bg: '#fff7f9', btn: '#f4b8c6', text: '#7a3a4d', body: '#7a3a4d', sub: '#b07a8c' },
+      blue: { bg: '#f4fafd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75', sub: '#7ba3ba' },
+      green: { bg: '#f5fbf3', btn: '#a9d8a4', text: '#356030', body: '#356030', sub: '#7fa87c' },
+      purple: { bg: '#f9f5fd', btn: '#c4aee8', text: '#4c3670', body: '#4c3670', sub: '#9783bd' },
+      monotone: { bg: '#f8f8f8', btn: '#8a8a8a', text: '#ffffff', body: '#333333', sub: '#999999' }
     };
     function baseTheme() {
       return THEMES[settings.theme] || THEMES.yellow;
@@ -475,14 +478,14 @@
 
     function phaseColor() {
       if (records.length === 0) return baseTheme();
-      if (isPeriod()) return { bg: '#fdf1f4', btn: '#f0a8bc', text: '#7a3a4d', body: '#7a3a4d' };
+      if (isPeriod()) return { bg: '#fdf1f4', btn: '#f0a8bc', text: '#7a3a4d', body: '#7a3a4d', sub: '#b07a8c' };
       const cycle = cycleDays();
       const next = addDays(records[records.length - 1].start, cycle);
       const left = diffDays(todayStr(), next);
-      if (left <= 3) return { bg: '#fff6ec', btn: '#f2c094', text: '#7a4a1e', body: '#7a4a1e' };
+      if (left <= 3) return { bg: '#fff6ec', btn: '#f2c094', text: '#7a4a1e', body: '#7a4a1e', sub: '#b98d5f' };
       const ovulation = addDays(next, -14);
-      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fffbe9', btn: '#ecd27a', text: '#6b5510', body: '#6b5510' };
-      return { bg: '#f0f8fd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75' };
+      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fffbe9', btn: '#ecd27a', text: '#6b5510', body: '#6b5510', sub: '#a08c4f' };
+      return { bg: '#f0f8fd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75', sub: '#7ba3ba' };
     }
 
     btn.addEventListener('click', function () {
