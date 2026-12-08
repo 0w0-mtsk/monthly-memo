@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monthly-memo-v48';
+const CACHE_NAME = 'monthly-memo-v49';
 const APP_SHELL = [
   './',
   './index.html',
