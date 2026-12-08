@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <style>
-    :root { --ink: #57430a; --sub: #8a7434; }
+    :root { --ink: #57430a; --sub: #8a7434; --btn: #ecd27a; }
     body {
       font-family: sans-serif;
       margin: 0 auto;
@@ -156,6 +156,71 @@
       padding: 6px 10px 6px 0;
       cursor: pointer;
     }
+    .seg {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .segBtn {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .segBtn.selected {
+      background: var(--btn);
+      border-color: transparent;
+      font-weight: bold;
+    }
+    #tempInput {
+      width: 80px;
+      font-size: 16px;
+      color: var(--ink);
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 6px 4px;
+    }
+    #memoInput {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      color: var(--ink);
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 6px 4px;
+    }
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 46px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.15);
+      position: relative;
+      cursor: pointer;
+      flex: none;
+    }
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .switch:checked {
+      background: var(--btn);
+    }
+    .switch:checked::after {
+      left: 21px;
+    }
     button.danger.pageBtn {
       border-color: #f0caca;
     }
@@ -175,6 +240,34 @@
     <button id="toggleBtn">生理が来た</button>
     <p id="status"></p>
     <p id="phase"></p>
+
+    <div class="cardTitle" id="todayTitle">今日の記録</div>
+    <div id="todayCard" class="card">
+      <div class="row" id="rowTemp">
+        <label for="tempInput">体温</label>
+        <span><input type="number" id="tempInput" step="0.01" inputmode="decimal" placeholder="36.50"> ℃</span>
+      </div>
+      <div class="row" id="rowFlow">
+        <span>経血量</span>
+        <span class="seg" id="segFlow">
+          <button type="button" class="segBtn" data-value="少ない">少ない</button>
+          <button type="button" class="segBtn" data-value="普通">普通</button>
+          <button type="button" class="segBtn" data-value="多い">多い</button>
+        </span>
+      </div>
+      <div class="row" id="rowPain">
+        <span>痛み</span>
+        <span class="seg" id="segPain">
+          <button type="button" class="segBtn" data-value="なし">なし</button>
+          <button type="button" class="segBtn" data-value="少し">少し</button>
+          <button type="button" class="segBtn" data-value="つらい">つらい</button>
+        </span>
+      </div>
+      <div class="row" id="rowMemo">
+        <label for="memoInput">メモ</label>
+        <input type="text" id="memoInput" placeholder="一言メモ">
+      </div>
+    </div>
   </div>
 
   <div id="screenCalendar">
@@ -191,6 +284,9 @@
       </div>
       <div class="row">
         <button id="toCycleBtn" class="navRow"><span>周期設定</span><span><span class="summary" id="sumCycle"></span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
+        <button id="toItemsBtn" class="navRow"><span>記録項目</span><span><span class="summary" id="sumItems"></span><span class="chev">›</span></span></button>
       </div>
       <div class="row">
         <button id="toPrivacySetBtn" class="navRow"><span>プライバシー</span><span><span class="summary">準備中</span><span class="chev">›</span></span></button>
@@ -252,6 +348,30 @@
         <input type="number" id="setCycleDays" min="15" max="60">
       </div>
     </div>
+  </div>
+
+  <div id="screenItems">
+    <div class="backRow"><button id="itemsBackBtn" class="backBtn">‹ 戻る</button></div>
+    <h2>記録項目</h2>
+    <div class="card">
+      <div class="row">
+        <label for="setShowTemp">体温</label>
+        <input type="checkbox" id="setShowTemp" class="switch">
+      </div>
+      <div class="row">
+        <label for="setShowFlow">経血量</label>
+        <input type="checkbox" id="setShowFlow" class="switch">
+      </div>
+      <div class="row">
+        <label for="setShowPain">痛み</label>
+        <input type="checkbox" id="setShowPain" class="switch">
+      </div>
+      <div class="row">
+        <label for="setShowMemo">メモ</label>
+        <input type="checkbox" id="setShowMemo" class="switch">
+      </div>
+    </div>
+    <p class="note">ホーム画面に表示する記録項目を選べます。「生理が来たかどうか」は常に表示されます。</p>
   </div>
 
   <div id="screenPrivacySet">
@@ -345,6 +465,7 @@
     const screenSettings = document.getElementById('screenSettings');
     const screenAppearance = document.getElementById('screenAppearance');
     const screenCycle = document.getElementById('screenCycle');
+    const screenItems = document.getElementById('screenItems');
     const screenPrivacySet = document.getElementById('screenPrivacySet');
     const screenData = document.getElementById('screenData');
     const screenSupport = document.getElementById('screenSupport');
@@ -357,12 +478,17 @@
     const phaseEl = document.getElementById('phase');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
     let settings = JSON.parse(localStorage.getItem('settings') || '{}');
+    let daily = JSON.parse(localStorage.getItem('daily') || '{}');
     function applyDefaults() {
       if (settings.colorMode === undefined) settings.colorMode = settings.phaseBg === false ? 'theme' : 'phase';
       if (settings.theme === undefined) settings.theme = 'yellow';
       if (settings.weekStart === undefined) settings.weekStart = 'sun';
       if (settings.cycleMode === undefined) settings.cycleMode = 'auto';
       if (settings.cycleDays === undefined) settings.cycleDays = 28;
+      if (settings.showTemp === undefined) settings.showTemp = true;
+      if (settings.showFlow === undefined) settings.showFlow = true;
+      if (settings.showPain === undefined) settings.showPain = true;
+      if (settings.showMemo === undefined) settings.showMemo = true;
     }
     applyDefaults();
 
@@ -403,6 +529,12 @@
       document.getElementById('sumAppearance').textContent = settings.colorMode === 'phase' ? '時期に合わせて変える' : (THEME_LABELS[settings.theme] || 'きいろ');
       document.getElementById('sumCycle').textContent = settings.cycleMode === 'manual' ? '手動（' + settings.cycleDays + '日）' : '自動（' + cycleDays() + '日）';
       document.getElementById('sumData').textContent = records.length + '件';
+      const itemNames = [];
+      if (settings.showTemp) itemNames.push('体温');
+      if (settings.showFlow) itemNames.push('経血量');
+      if (settings.showPain) itemNames.push('痛み');
+      if (settings.showMemo) itemNames.push('メモ');
+      document.getElementById('sumItems').textContent = itemNames.length === 4 ? 'すべて' : (itemNames.length === 0 ? 'なし' : itemNames.join('・'));
     }
 
     function cycleLabel() {
@@ -424,6 +556,87 @@
       if (diffDays(ovulation, todayStr()) >= 0) return'黄体期（あと' + left + '日）';
       return '卵胞期（あと' + left + '日）';
     }
+
+    const tempInput = document.getElementById('tempInput');
+    const memoInput = document.getElementById('memoInput');
+    const todayCard = document.getElementById('todayCard');
+    const todayTitle = document.getElementById('todayTitle');
+    const rowTemp = document.getElementById('rowTemp');
+    const rowFlow = document.getElementById('rowFlow');
+    const rowPain = document.getElementById('rowPain');
+    const rowMemo = document.getElementById('rowMemo');
+    const segFlow = document.getElementById('segFlow');
+    const segPain = document.getElementById('segPain');
+
+    function todayEntry() {
+      return daily[todayStr()] || {};
+    }
+
+    function setDailyField(key, value) {
+      const t = todayStr();
+      if (!daily[t]) daily[t] = {};
+      if (value === null || value === undefined || value === '') {
+        delete daily[t][key];
+      } else {
+        daily[t][key] = value;
+      }
+      if (Object.keys(daily[t]).length === 0) delete daily[t];
+      localStorage.setItem('daily', JSON.stringify(daily));
+    }
+
+    function renderSeg(segEl, value) {
+      const btns = segEl.children;
+      for (let i = 0; i < btns.length; i++) {
+        if (btns[i].dataset && btns[i].dataset.value === value) {
+          btns[i].classList.add('selected');
+        } else {
+          btns[i].classList.remove('selected');
+        }
+      }
+    }
+
+    function renderToday() {
+      const e = todayEntry();
+      rowTemp.style.display = settings.showTemp ? '' : 'none';
+      rowFlow.style.display = settings.showFlow ? '' : 'none';
+      rowPain.style.display = settings.showPain ? '' : 'none';
+      rowMemo.style.display = settings.showMemo ? '' : 'none';
+      const any = settings.showTemp || settings.showFlow || settings.showPain || settings.showMemo;
+      todayCard.style.display = any ? '' : 'none';
+      todayTitle.style.display = any ? '' : 'none';
+      tempInput.value = (e.temp !== undefined ? e.temp : '');
+      memoInput.value = (e.memo || '');
+      renderSeg(segFlow, e.flow);
+      renderSeg(segPain, e.pain);
+    }
+
+    tempInput.addEventListener('input', function() {
+      const v = parseFloat(tempInput.value);
+      if (tempInput.value === '' || isNaN(v)) {
+        setDailyField('temp', null);
+      } else {
+        setDailyField('temp', Math.round(v * 100) / 100);
+      }
+    });
+
+    memoInput.addEventListener('input', function() {
+      setDailyField('memo', memoInput.value);
+    });
+
+    function segWire(segEl, key) {
+      const btns = segEl.children;
+      for (let i = 0; i < btns.length; i++) {
+        (function(b) {
+          b.addEventListener('click', function() {
+            const cur = todayEntry()[key];
+            setDailyField(key, cur === b.dataset.value ? null : b.dataset.value);
+            renderToday();
+          });
+        })(btns[i]);
+      }
+    }
+    segWire(segFlow, 'flow');
+    segWire(segPain, 'pain');
 
     function setThemeColorMeta(color) {
       const old = document.querySelector('meta[name="theme-color"]');
@@ -465,11 +678,13 @@
       }
       phaseEl.textContent = phaseText();
       updateSummaries();
+      renderToday();
       const theme = settings.colorMode === 'phase' ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
       document.body.style.color = theme.body || theme.text;
       document.documentElement.style.setProperty('--ink', theme.body || theme.text);
       document.documentElement.style.setProperty('--sub', theme.sub || '#999999');
+      document.documentElement.style.setProperty('--btn', theme.btn);
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
       setThemeColorMeta(theme.btn);
@@ -527,6 +742,7 @@
       screenSettings.style.display = screen === 'settings' ? '' : 'none';
       screenAppearance.style.display = screen === 'appearance' ? '' : 'none';
       screenCycle.style.display = screen === 'cycle' ? '' : 'none';
+      screenItems.style.display = screen === 'items' ? '' : 'none';
       screenPrivacySet.style.display = screen === 'privacySet' ? '' : 'none';
       screenData.style.display = screen === 'data' ? '' : 'none';
       screenSupport.style.display = screen === 'support' ? '' : 'none';
@@ -552,6 +768,10 @@
     const weekStartEl = document.getElementById('setWeekStart');
     const cycleModeEl = document.getElementById('setCycleMode');
     const cycleDaysEl = document.getElementById('setCycleDays');
+    const showTempEl = document.getElementById('setShowTemp');
+    const showFlowEl = document.getElementById('setShowFlow');
+    const showPainEl = document.getElementById('setShowPain');
+    const showMemoEl = document.getElementById('setShowMemo');
 
     function refreshSettingsUI() {
       themeEl.value = settings.theme;
@@ -561,6 +781,10 @@
       cycleModeEl.value = settings.cycleMode;
       cycleDaysEl.value = settings.cycleDays;
       cycleDaysEl.disabled = settings.cycleMode !== 'manual';
+      showTempEl.checked = settings.showTemp;
+      showFlowEl.checked = settings.showFlow;
+      showPainEl.checked = settings.showPain;
+      showMemoEl.checked = settings.showMemo;
       updateSummaries();
     }
     refreshSettingsUI();
@@ -606,12 +830,42 @@
       draw();
     });
 
+    showTempEl.addEventListener('change', function() {
+      settings.showTemp = showTempEl.checked;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    showFlowEl.addEventListener('change', function() {
+      settings.showFlow = showFlowEl.checked;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    showPainEl.addEventListener('change', function() {
+      settings.showPain = showPainEl.checked;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    showMemoEl.addEventListener('change', function() {
+      settings.showMemo = showMemoEl.checked;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
     predEl.addEventListener('click', function() { show('cycle'); });
 
     document.getElementById('toAppearanceBtn').addEventListener('click', function() { show('appearance'); });
     document.getElementById('appearanceBackBtn').addEventListener('click', function() { show('settings'); });
     document.getElementById('toCycleBtn').addEventListener('click', function() { show('cycle'); });
     document.getElementById('cycleBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toItemsBtn').addEventListener('click', function() { show('items'); });
+    document.getElementById('itemsBackBtn').addEventListener('click', function() { show('settings'); });
     document.getElementById('toPrivacySetBtn').addEventListener('click', function() { show('privacySet'); });
     document.getElementById('privacySetBackBtn').addEventListener('click', function() { show('settings'); });
     document.getElementById('toDataBtn').addEventListener('click', function() { show('data'); });
@@ -630,7 +884,7 @@
     document.getElementById('privacyBackBtn').addEventListener('click', function() { show('support'); });
 
     document.getElementById('exportBtn').addEventListener('click', function() {
-      const data = { app: 'yuragi', version: 1, records: records, settings: settings };
+      const data = { app: 'yuragi', version: 1, records: records, settings: settings, daily: daily };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -665,7 +919,21 @@
           alert('読み込めませんでした。バックアップファイルを確認してください。');
           return;
         }
-        pendingRestore = { records: newRecords, settings: Array.isArray(data) ? null : data.settings };
+        let newDaily = null;
+        if (!Array.isArray(data) && data.daily && typeof data.daily === 'object') {
+          newDaily = {};
+          Object.keys(data.daily).forEach(function(k) {
+            const v = data.daily[k];
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') return;
+            const e = {};
+            if (typeof v.temp === 'number') e.temp = v.temp;
+            if (typeof v.flow === 'string') e.flow = v.flow;
+            if (typeof v.pain === 'string') e.pain = v.pain;
+            if (typeof v.memo === 'string') e.memo = v.memo;
+            if (Object.keys(e).length > 0) newDaily[k] = e;
+          });
+        }
+        pendingRestore = { records: newRecords, settings: Array.isArray(data) ? null : data.settings, daily: newDaily };
         restoreInfoEl.textContent = '読み込む記録：' + newRecords.length + '件／現在の記録：' + records.length + '件';
         show('restore');
       };
@@ -676,6 +944,10 @@
       if (!pendingRestore) return;
       records = pendingRestore.records;
       localStorage.setItem('records', JSON.stringify(records));
+      if (pendingRestore.daily) {
+        daily = pendingRestore.daily;
+        localStorage.setItem('daily', JSON.stringify(daily));
+      }
       if (pendingRestore.settings && typeof pendingRestore.settings === 'object') {
         settings = pendingRestore.settings;
         applyDefaults();
