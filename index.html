@@ -392,13 +392,34 @@
       font-size: 14px;
       cursor: pointer;
       position: relative;
+      z-index: 0;
       padding: 0;
     }
-    .calDay.period {
+    .calDay.period::before,
+    .calDay.predicted::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 15%;
+      bottom: 15%;
+      z-index: -1;
+    }
+    .calDay.period::before {
       background: #f0a8bc;
     }
-    .calDay.predicted {
+    .calDay.predicted::before {
       background: #fbe3ea;
+    }
+    .calDay.bandStart::before {
+      left: 8%;
+      border-top-left-radius: 999px;
+      border-bottom-left-radius: 999px;
+    }
+    .calDay.bandEnd::before {
+      right: 8%;
+      border-top-right-radius: 999px;
+      border-bottom-right-radius: 999px;
     }
     .calDay.today {
       box-shadow: inset 0 0 0 2px var(--ink);
@@ -990,8 +1011,16 @@
         btn.textContent = d.getDate();
         btn.dataset.date = str;
         if (d.getMonth() !== calMonth) btn.classList.add('other');
-        if (isPeriodDay(str)) btn.classList.add('period');
-        else if (isPredictedDay(str)) btn.classList.add('predicted');
+        const col = i % 7;
+        if (isPeriodDay(str)) {
+          btn.classList.add('period');
+          if (!isPeriodDay(addDays(str, -1))) btn.classList.add('bandStart');
+          if (!isPeriodDay(addDays(str, 1))) btn.classList.add('bandEnd');
+        } else if (isPredictedDay(str)) {
+          btn.classList.add('predicted');
+          if (!isPredictedDay(addDays(str, -1))) btn.classList.add('bandStart');
+          if (!isPredictedDay(addDays(str, 1))) btn.classList.add('bandEnd');
+        }
         if (str === todayStr()) btn.classList.add('today');
         if (daily[str]) btn.classList.add('hasDaily');
         (function(dateStr) {
