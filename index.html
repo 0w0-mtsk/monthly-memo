@@ -478,14 +478,14 @@
 
     function phaseColor() {
       if (records.length === 0) return baseTheme();
-      if (isPeriod()) return { bg: '#fdf1f4', btn: '#f0a8bc', text: '#7a3a4d', body: '#7a3a4d', sub: '#b07a8c' };
+      if (isPeriod()) return { bg: '#fbe3ea', btn: '#e88aa5', text: '#6e2f44', body: '#6e2f44', sub: '#a86a7e' };
       const cycle = cycleDays();
       const next = addDays(records[records.length - 1].start, cycle);
       const left = diffDays(todayStr(), next);
-      if (left <= 3) return { bg: '#fff6ec', btn: '#f2c094', text: '#7a4a1e', body: '#7a4a1e', sub: '#b98d5f' };
+      if (left <= 3) return { bg: '#fdeeda', btn: '#eda76a', text: '#6e421a', body: '#6e421a', sub: '#a97c4c' };
       const ovulation = addDays(next, -14);
-      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fffbe9', btn: '#ecd27a', text: '#6b5510', body: '#6b5510', sub: '#a08c4f' };
-      return { bg: '#f0f8fd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75', sub: '#7ba3ba' };
+      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fdf3cf', btn: '#e3c558', text: '#5f4a0d', body: '#5f4a0d', sub: '#97833f' };
+      return { bg: '#e3f1fa', btn: '#7fbfe6', text: '#214e68', body: '#214e68', sub: '#6d97b0' };
     }
 
     btn.addEventListener('click', function () {
