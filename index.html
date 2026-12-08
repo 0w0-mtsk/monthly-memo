@@ -443,6 +443,12 @@
     .calDay.today {
       font-weight: 900;
     }
+    .calDay.future {
+      opacity: 0.5;
+    }
+    .calDay.future.predicted {
+      opacity: 0.8;
+    }
     .calDay.other {
       opacity: 0.35;
     }
@@ -1121,6 +1127,7 @@
         if (isPeriodDay(str)) btn.classList.add('period');
         else if (isPredictedDay(str)) btn.classList.add('predicted');
         if (str === todayStr()) btn.classList.add('today');
+        if (str > todayStr()) btn.classList.add('future');
         if (daily[str]) btn.classList.add('hasDaily');
         (function(dateStr) {
           let pressTimer = null;
