@@ -79,6 +79,7 @@
       <option value="monotone">モノトーン</option>
       </select>
       <label><input type="checkbox" id="setPhaseBg"> 時期に合わせて背景色を変える</label>
+      <button id ="deleteAllBtn">記録をすべて削除</button>
     </p>
     <p>記録はお使いの端末の中にのみ保存されます。端末を変えたりデータを消したりすると記録も消えます。</p>
     <p>表示される予定日や時期は目安であり、医療的な診断ではありません。</p>
@@ -89,6 +90,7 @@
     const btn = document.getElementById('toggleBtn');
     const statusEl = document.getElementById('status');
     const historyEl = document.getElementById('history');
+    const deleteAllBtn = document.getElementById('deleteAllBtn');
     const emptyEl = document.getElementById('empty');
     const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
@@ -232,6 +234,12 @@
       draw();
     });
 
+    deleteAllBtn.addEventListener('click', function() {
+      records = [];
+      localStorage.setItem('records',JSON.stringify(records));
+      draw();
+    });
+    
     function show(screen) {
       screenHome.style.display = screen === 'home' ? '' : 'none';
       screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
