@@ -72,24 +72,15 @@
     .ringWrap {
       position: relative;
       width: min(76vw, 300px);
+      aspect-ratio: 1;
       margin: 10vh auto 4px;
     }
-    .ringSvg {
-      width: 100%;
-      height: auto;
-      display: block;
-      transform: rotate(-90deg);
-    }
-    .ringTrack {
-      fill: none;
-      stroke: rgba(0, 0, 0, 0.06);
-      stroke-width: 11;
-    }
-    .ringArc {
-      fill: none;
-      stroke: #f0a8bc;
-      stroke-width: 11;
-      stroke-linecap: round;
+    .disc {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
     .ringBadge {
       position: absolute;
@@ -453,10 +444,7 @@
 
   <div id="screenHome">
     <div class="ringWrap">
-      <svg viewBox="0 0 200 200" class="ringSvg">
-        <circle cx="100" cy="100" r="88" class="ringTrack"></circle>
-        <circle cx="100" cy="100" r="88" class="ringArc" id="ringArc"></circle>
-      </svg>
+      <div class="disc"></div>
       <div class="ringBadge" id="ringBadge"></div>
       <div class="ringCenter">
         <div class="ringLabel">次回予定日</div>
@@ -712,7 +700,6 @@
     const screenPrivacy = document.getElementById('screenPrivacy');
     const recordCountEl = document.getElementById('recordCount');
     const restoreInfoEl = document.getElementById('restoreInfo');
-    const ringArcEl = document.getElementById('ringArc');
     const ringBadgeEl = document.getElementById('ringBadge');
     const ringDateEl = document.getElementById('ringDate');
     const ringSubEl = document.getElementById('ringSub');
@@ -812,10 +799,8 @@
     }
 
     function drawRing() {
-      const CIRC = 552.92;
       const last = records[records.length - 1];
       if (!last) {
-        ringArcEl.style.display = 'none';
         ringBadgeEl.style.display = 'none';
         ringDateEl.textContent = '--';
         ringSubEl.textContent = '記録がまだありません';
@@ -823,11 +808,6 @@
         return;
       }
       const cycle = cycleDays();
-      const dayOfCycle = diffDays(last.start, todayStr()) + 1;
-      const periodDays = last.end === null ? dayOfCycle : diffDays(last.start, last.end) + 1;
-      const frac = Math.min(periodDays, cycle) / cycle;
-      ringArcEl.style.display = frac > 0 ? '' : 'none';
-      ringArcEl.setAttribute('stroke-dasharray', (frac * CIRC) + ' ' + CIRC);
       ringBadgeEl.style.display = '';
       ringBadgeEl.innerHTML = cycle + '日<span>周期</span>';
       const next = addDays(last.start, cycle);
