@@ -577,6 +577,9 @@
         <button id="toDataBtn" class="navRow"><span>データ管理</span><span><span class="summary" id="sumData"></span><span class="chev">›</span></span></button>
       </div>
       <div class="row">
+        <button id="toInstallBtn" class="navRow"><span>ホーム画面に追加</span><span><span class="summary" id="sumInstall"></span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
         <button id="toSupportBtn" class="navRow"><span>サポート</span><span class="chev">›</span></button>
       </div>
     </div>
@@ -729,6 +732,16 @@
     <button id="restoreBtn" class="danger pageBtn">復元する</button>
   </div>
 
+  <div id="screenInstall">
+    <div class="backRow"><button id="installBackBtn" class="backBtn">‹ 戻る</button></div>
+    <h2>ホーム画面に追加</h2>
+    <div class="card">
+      <p class="note" id="installStatus"></p>
+      <button id="installBtn" class="pageBtn">ホーム画面に追加する</button>
+      <p class="note" id="installHowto"></p>
+    </div>
+  </div>
+
   <div id="screenTerms">
     <div class="backRow"><button id="termsBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>利用規約</h2>
@@ -763,6 +776,7 @@
     const screenPrivacySet = document.getElementById('screenPrivacySet');
     const screenData = document.getElementById('screenData');
     const screenSupport = document.getElementById('screenSupport');
+    const screenInstall = document.getElementById('screenInstall');
     const screenDelete = document.getElementById('screenDelete');
     const screenRestore = document.getElementById('screenRestore');
     const screenTerms = document.getElementById('screenTerms');
@@ -828,6 +842,7 @@
       document.getElementById('sumAppearance').textContent = settings.colorMode === 'phase' ? '時期に合わせて変える' : (THEME_LABELS[settings.theme] || 'きいろ');
       document.getElementById('sumCycle').textContent = (settings.cycleMode === 'manual' ? '手動（' + settings.cycleDays + '日）' : '自動（' + cycleDays() + '日）') + '・生理' + periodLength() + '日';
       document.getElementById('sumData').textContent = records.length + '件';
+      document.getElementById('sumInstall').textContent = isStandalone() ? '追加済み' : '';
       const itemNames = [];
       if (settings.showTemp) itemNames.push('体温');
       if (settings.showFlow) itemNames.push('経血量');
@@ -1278,6 +1293,7 @@
       screenPrivacySet.style.display = screen === 'privacySet' ? '' : 'none';
       screenData.style.display = screen === 'data' ? '' : 'none';
       screenSupport.style.display = screen === 'support' ? '' : 'none';
+      screenInstall.style.display = screen === 'install' ? '' : 'none';
       screenDelete.style.display = screen === 'delete' ? '' : 'none';
       screenRestore.style.display = screen === 'restore' ? '' : 'none';
       screenTerms.style.display = screen === 'terms' ? '' : 'none';
@@ -1292,7 +1308,7 @@
       let last = localStorage.getItem('lastScreen');
       if (last === 'delete' || last === 'restore') last = 'data';
       if (last === 'day') last = 'calendar';
-      const valid = ['home', 'calendar', 'settings', 'appearance', 'cycle', 'items', 'privacySet', 'data', 'support', 'terms', 'privacy'];
+      const valid = ['home', 'calendar', 'settings', 'appearance', 'cycle', 'items', 'privacySet', 'data', 'support', 'terms', 'privacy', 'install'];
       show(valid.indexOf(last) >= 0 ? last : 'home');
     })();
 
@@ -1448,6 +1464,55 @@
     document.getElementById('privacySetBackBtn').addEventListener('click', function() { show('settings'); });
     document.getElementById('toDataBtn').addEventListener('click', function() { show('data'); });
     document.getElementById('dataBackBtn').addEventListener('click', function() { show('settings'); });
+    function isStandalone() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function renderInstall() {
+      const statusEl = document.getElementById('installStatus');
+      const btnEl = document.getElementById('installBtn');
+      const howtoEl = document.getElementById('installHowto');
+      if (isStandalone()) {
+        statusEl.textContent = 'すでにホーム画面に追加されています。';
+        btnEl.style.display = 'none';
+        howtoEl.textContent = '';
+        return;
+      }
+      statusEl.textContent = 'ホーム画面に追加すると、アプリのように開けます。';
+      if (deferredInstallPrompt) {
+        btnEl.style.display = '';
+        howtoEl.textContent = 'ボタンを押すと、追加の確認が表示されます。';
+      } else {
+        btnEl.style.display = 'none';
+        const ua = window.navigator.userAgent || '';
+        if (/iPhone|iPad|iPod/.test(ua)) {
+          howtoEl.textContent = 'Safariの共有ボタンから「ホーム画面に追加」を選んでください。';
+        } else if (/Android/.test(ua)) {
+          howtoEl.textContent = 'ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選んでください。';
+        } else {
+          howtoEl.textContent = 'ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選んでください。';
+        }
+      }
+    }
+
+    document.getElementById('toInstallBtn').addEventListener('click', function() { renderInstall(); show('install'); });
+    document.getElementById('installBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('installBtn').addEventListener('click', function() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(function() {
+        deferredInstallPrompt = null;
+        renderInstall();
+        updateSummaries();
+      });
+    });
+
     document.getElementById('toSupportBtn').addEventListener('click', function() { show('support'); });
     document.getElementById('supportBackBtn').addEventListener('click', function() { show('settings'); });
 
