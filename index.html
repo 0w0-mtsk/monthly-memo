@@ -109,6 +109,7 @@
       font-weight: 500;
       color: var(--ink);
       line-height: 1.1;
+      cursor: pointer;
     }
     .ringBadge span {
       font-size: 11px;
@@ -1254,6 +1255,7 @@
     });
 
     predEl.addEventListener('click', function() { show('cycle'); });
+    ringBadgeEl.addEventListener('click', function() { show('cycle'); });
 
     document.getElementById('toAppearanceBtn').addEventListener('click', function() { show('appearance'); });
     document.getElementById('appearanceBackBtn').addEventListener('click', function() { show('settings'); });
