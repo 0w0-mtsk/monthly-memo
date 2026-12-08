@@ -69,11 +69,18 @@
       border: none;
       border-radius: 999px;
     }
+    #screenHome {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - 104px);
+      min-height: calc(100dvh - 104px);
+    }
     .ringWrap {
       position: relative;
       width: min(76vw, 300px);
       aspect-ratio: 1;
-      margin: 10vh auto 4px;
+      margin: 0 auto 4px;
     }
     .disc {
       position: absolute;
