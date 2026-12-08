@@ -41,6 +41,73 @@
       border: none;
       border-radius: 12px;
     }
+    #prediction {
+      cursor: pointer;
+    }
+    .cardTitle {
+      font-size: 14px;
+      color: #888888;
+      margin: 24px 4px 8px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 4px 16px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .row + .row {
+      border-top: 1px solid #eeeeee;
+    }
+    .row select, .row input[type="number"] {
+      font-size: 16px;
+      padding: 6px 8px;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      background: #ffffff;
+      max-width: 55%;
+    }
+    .row select:disabled, .row input:disabled {
+      opacity: 0.4;
+    }
+    .navRow {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+    .danger {
+      color: #d32f2f;
+    }
+    .note {
+      font-size: 13px;
+      color: #888888;
+      margin: 8px 4px;
+    }
+    .pageBtn {
+      width: 100%;
+      padding: 14px 0;
+      font-size: 16px;
+      border: 1px solid #dddddd;
+      border-radius: 12px;
+      background: #ffffff;
+      margin-top: 12px;
+    }
+    button.danger.pageBtn {
+      border-color: #f0caca;
+    }
   </style>
 </head>
 <body>
@@ -68,21 +135,115 @@
 
   <div id="screenSettings">
     <h2>設定</h2>
-    <p>
-      <label for="setTheme">テーマ：</label>
-      <select id="setTheme">
-      <option value="yellow">きいろ</option>
-      <option value="pink">ピンク</option>
-      <option value="blue">みずいろ</option>
-      <option value="green">みどり</option>
-      <option value="purple">むらさき</option>
-      <option value="monotone">モノトーン</option>
-      </select>
-      <label><input type="checkbox" id="setPhaseBg"> 時期に合わせて背景色を変える</label>
-      <button id ="deleteAllBtn">記録をすべて削除</button>
-    </p>
+    <h3 class="cardTitle">外観</h3>
+    <div class="card">
+      <div class="row">
+        <label for="setColorMode">色の決め方</label>
+        <select id="setColorMode">
+          <option value="theme">テーマの色を使う</option>
+          <option value="phase">時期に合わせて変える</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="setTheme">テーマ</label>
+        <select id="setTheme">
+          <option value="yellow">きいろ</option>
+          <option value="pink">ピンク</option>
+          <option value="blue">みずいろ</option>
+          <option value="green">みどり</option>
+          <option value="purple">むらさき</option>
+          <option value="monotone">モノトーン</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="setWeekStart">週の始まり</label>
+        <select id="setWeekStart">
+          <option value="sun">日曜</option>
+          <option value="mon">月曜</option>
+        </select>
+      </div>
+    </div>
+    <h3 class="cardTitle">周期設定</h3>
+    <div class="card">
+      <div class="row">
+        <label for="setCycleMode">周期の決め方</label>
+        <select id="setCycleMode">
+          <option value="auto">自動（記録から計算）</option>
+          <option value="manual">手動</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="setCycleDays">手動の周期（日）</label>
+        <input type="number" id="setCycleDays" min="15" max="60">
+      </div>
+    </div>
+    <h3 class="cardTitle">プライバシー</h3>
+    <div class="card">
+      <div class="row">
+        <span>PINロック</span>
+        <span class="note">準備中</span>
+      </div>
+    </div>
+    <h3 class="cardTitle">データ管理</h3>
+    <div class="card">
+      <div class="row">
+        <button id="exportBtn" class="navRow">記録を書き出す <span>›</span></button>
+      </div>
+      <div class="row">
+        <button id="importBtn" class="navRow">記録を読み込む <span>›</span></button>
+        <input type="file" id="importFile" accept=".json" hidden>
+      </div>
+      <div class="row">
+        <button id="toDeleteBtn" class="navRow">記録をすべて削除 <span>›</span></button>
+      </div>
+    </div>
+    <h3 class="cardTitle">サポート</h3>
+    <div class="card">
+      <div class="row">
+        <a class="navRow" href="フォームのURL" target="_blank" rel="noopener">問題を報告 <span>›</span></a>
+      </div>
+      <div class="row">
+        <button id="toTermsBtn" class="navRow">利用規約 <span>›</span></button>
+      </div>
+      <div class="row">
+        <button id="toPrivacyBtn" class="navRow">プライバシーポリシー <span>›</span></button>
+      </div>
+    </div>
+    <p class="note">報告のときは、記録の内容は書かないでください。</p>
+  </div>
+
+  <div id="screenDelete">
+    <h2>記録の削除</h2>
+    <p>すべての記録が消えます。削除した記録は復元できません。</p>
+    <p>記録はこの端末の中にのみ保存されています。</p>
+    <p id="recordCount"></p>
+    <button id="deleteAllBtn" class="danger pageBtn">すべて削除する</button>
+    <button id="backBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenRestore">
+    <h2>記録の復元</h2>
+    <p>現在の記録は、読み込む記録に置き換わります。</p>
+    <p id="restoreInfo"></p>
+    <button id="restoreBtn" class="danger pageBtn">復元する</button>
+    <button id="restoreBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenTerms">
+    <h2>利用規約</h2>
+    <p>本アプリは無料で提供されます。</p>
+    <p>表示される予定日や時期は目安であり、医療的な診断や助言ではありません。</p>
     <p>記録はお使いの端末の中にのみ保存されます。端末を変えたりデータを消したりすると記録も消えます。</p>
-    <p>表示される予定日や時期は目安であり、医療的な診断ではありません。</p>
+    <p>アプリの内容は予告なく変更される場合があります。</p>
+    <p>本アプリは現状のまま提供され、利用により生じた損害について責任を負いません。</p>
+    <button id="termsBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenPrivacy">
+    <h2>プライバシーポリシー</h2>
+    <p>記録はお使いの端末の中にのみ保存され、外部に送信されることはありません。</p>
+    <p>問題報告フォームで送信された内容は、アプリの改善のために使用します。フォームの取り扱いはGoogleのポリシーに従います。</p>
+    <button id="privacyBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <script>
@@ -95,11 +256,23 @@
     const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
     const screenSettings = document.getElementById('screenSettings');
+    const screenDelete = document.getElementById('screenDelete');
+    const screenRestore = document.getElementById('screenRestore');
+    const screenTerms = document.getElementById('screenTerms');
+    const screenPrivacy = document.getElementById('screenPrivacy');
+    const recordCountEl = document.getElementById('recordCount');
+    const restoreInfoEl = document.getElementById('restoreInfo');
     const phaseEl = document.getElementById('phase');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
     let settings = JSON.parse(localStorage.getItem('settings') || '{}');
-    if (settings.phaseBg === undefined) settings.phaseBg = true;
-    if (settings.theme === undefined) settings.theme = 'yellow';
+    function applyDefaults() {
+      if (settings.colorMode === undefined) settings.colorMode = settings.phaseBg === false ? 'theme' : 'phase';
+      if (settings.theme === undefined) settings.theme = 'yellow';
+      if (settings.weekStart === undefined) settings.weekStart = 'sun';
+      if (settings.cycleMode === undefined) settings.cycleMode = 'auto';
+      if (settings.cycleDays === undefined) settings.cycleDays = 28;
+    }
+    applyDefaults();
 
     function todayStr() {
       const d = new Date();
@@ -120,18 +293,29 @@
       return records.length > 0 && records[records.length - 1].end === null;
     }
 
-    function phaseText() {
-      if (records.length === 0) return '';
-      if (isPeriod())return '生理中';
-      const last = records[records.length -1];
-      let cycle = 28;
+    function cycleDays() {
+      if (settings.cycleMode === 'manual') return settings.cycleDays;
       if (records.length >= 2) {
         let sum = 0;
         for (let i = 1; i < records.length; i++) {
           sum += diffDays(records[i - 1].start, records[i].start);
         }
-        cycle = Math.round(sum / (records.length -1));
+        return Math.round(sum / (records.length - 1));
       }
+      return 28;
+    }
+
+    function cycleLabel() {
+      if (settings.cycleMode === 'manual') return ' (手動設定' + settings.cycleDays + '日周期) ';
+      if (records.length >= 2) return ' (平均' + cycleDays() + '日周期の目安) ';
+      return ' (28日周期の目安) ';
+    }
+
+    function phaseText() {
+      if (records.length === 0) return '';
+      if (isPeriod())return '生理中';
+      const last = records[records.length -1];
+      const cycle = cycleDays();
       const next  = addDays(last.start, cycle);
       const left = diffDays(todayStr(), next);
       if (left < 0) return '生理予定日を過ぎています';
@@ -155,17 +339,7 @@
         predEl.textContent = '--';
       } else {
         const lastStart = records[records.length - 1].start;
-        let cycle = 28;
-        let label = ' (28日周期の目安) ';
-        if (records.length >= 2) {
-          let sum = 0;
-          for (let i = 1; i < records.length; i++){
-            sum += diffDays(records[i - 1].start,records[i].start);
-          }
-          cycle = Math.round(sum / (records.length -1));
-          label = ' (平均' + cycle + '日周期の目安) ';
-        }
-        predEl.textContent = addDays(lastStart, cycle) + ' ' + label;
+        predEl.textContent = addDays(lastStart, cycleDays()) + ' ' + cycleLabel();
       }
       emptyEl.style.display = records.length > 0 ? 'none' : '';
       historyEl.textContent = '';
@@ -181,7 +355,7 @@
         historyEl.appendChild(li);
       }
       phaseEl.textContent = phaseText();
-      const theme = settings.phaseBg ? phaseColor() : baseTheme();
+      const theme = settings.colorMode === 'phase' ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
@@ -203,14 +377,7 @@
     function phaseColor() {
       if (records.length === 0) return baseTheme();
       if (isPeriod()) return { bg: '#fae7e4', btn: '#e0a198', text: '#5f2721' };
-      let cycle = 28;
-      if ( records.length >= 2) {
-        let sum = 0;
-        for (let i = 1; i < records.length; i++) {
-          sum += diffDays(records[i - 1].start, records[i].start);
-        }
-        cycle = Math.round(sum / (records.length - 1));
-      }
+      const cycle = cycleDays();
       const next = addDays(records[records.length - 1].start, cycle);
       const left = diffDays(todayStr(), next);
       if (left <= 3) return { bg: '#faecd9', btn: '#e2ac6d', text: '#5f3a14' };
@@ -235,16 +402,20 @@
     });
 
     deleteAllBtn.addEventListener('click', function() {
-      if (!confirm('全ての記録を削除しますか？データは復元できません。')) return;
       records = [];
       localStorage.setItem('records',JSON.stringify(records));
       draw();
+      show('settings');
     });
     
     function show(screen) {
       screenHome.style.display = screen === 'home' ? '' : 'none';
       screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
       screenSettings.style.display = screen === 'settings' ? '' : 'none';
+      screenDelete.style.display = screen === 'delete' ? '' : 'none';
+      screenRestore.style.display = screen === 'restore' ? '' : 'none';
+      screenTerms.style.display = screen === 'terms' ? '' : 'none';
+      screenPrivacy.style.display = screen === 'privacy' ? '' : 'none';
     }
 
     show('home');
@@ -255,19 +426,136 @@
     
     draw();
 
-    const phaseBgEl = document.getElementById('setPhaseBg');
-    phaseBgEl.checked = settings.phaseBg;
-    phaseBgEl.addEventListener('change', function () {
-      settings.phaseBg = phaseBgEl.checked;
-      localStorage.setItem('settings', JSON.stringify(settings));
-    });
-    
     const themeEl = document.getElementById('setTheme');
-    themeEl.value = settings.theme;
+    const colorModeEl = document.getElementById('setColorMode');
+    const weekStartEl = document.getElementById('setWeekStart');
+    const cycleModeEl = document.getElementById('setCycleMode');
+    const cycleDaysEl = document.getElementById('setCycleDays');
+
+    function refreshSettingsUI() {
+      themeEl.value = settings.theme;
+      themeEl.disabled = settings.colorMode === 'phase';
+      colorModeEl.value = settings.colorMode;
+      weekStartEl.value = settings.weekStart;
+      cycleModeEl.value = settings.cycleMode;
+      cycleDaysEl.value = settings.cycleDays;
+      cycleDaysEl.disabled = settings.cycleMode !== 'manual';
+    }
+    refreshSettingsUI();
+
+    function saveSettings() {
+      localStorage.setItem('settings', JSON.stringify(settings));
+    }
+
     themeEl.addEventListener('change', function() {
       settings.theme = themeEl.value;
-      localStorage.setItem('settings', JSON.stringify(settings));
+      saveSettings();
       draw();
+    });
+
+    colorModeEl.addEventListener('change', function() {
+      settings.colorMode = colorModeEl.value;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    weekStartEl.addEventListener('change', function() {
+      settings.weekStart = weekStartEl.value;
+      saveSettings();
+      draw();
+    });
+
+    cycleModeEl.addEventListener('change', function() {
+      settings.cycleMode = cycleModeEl.value;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    cycleDaysEl.addEventListener('change', function() {
+      let days = parseInt(cycleDaysEl.value, 10);
+      if (isNaN(days)) days = settings.cycleDays;
+      if (days < 15) days = 15;
+      if (days > 60) days = 60;
+      settings.cycleDays = days;
+      cycleDaysEl.value = days;
+      saveSettings();
+      draw();
+    });
+
+    predEl.addEventListener('click', function() { show('settings'); });
+
+    document.getElementById('toDeleteBtn').addEventListener('click', function() {
+      recordCountEl.textContent = '現在の記録：' + records.length + '件';
+      show('delete');
+    });
+    document.getElementById('backBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toTermsBtn').addEventListener('click', function() { show('terms'); });
+    document.getElementById('termsBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toPrivacyBtn').addEventListener('click', function() { show('privacy'); });
+    document.getElementById('privacyBackBtn').addEventListener('click', function() { show('settings'); });
+
+    document.getElementById('exportBtn').addEventListener('click', function() {
+      const data = { app: 'monthly-memo', version: 1, records: records, settings: settings };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'monthly-memo-backup-' + todayStr().replace(/-/g, '') + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    const importFileEl = document.getElementById('importFile');
+    let pendingRestore = null;
+    document.getElementById('importBtn').addEventListener('click', function() {
+      importFileEl.click();
+    });
+    importFileEl.addEventListener('change', function() {
+      const file = importFileEl.files[0];
+      importFileEl.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        let data;
+        try {
+          data = JSON.parse(reader.result);
+        } catch (e) {
+          alert('読み込めませんでした。バックアップファイルを確認してください。');
+          return;
+        }
+        const newRecords = Array.isArray(data) ? data : data.records;
+        const ok = Array.isArray(newRecords) && newRecords.every(function(r) {
+          return r && /^\d{4}-\d{2}-\d{2}$/.test(r.start) && (r.end === null || /^\d{4}-\d{2}-\d{2}$/.test(r.end));
+        });
+        if (!ok) {
+          alert('読み込めませんでした。バックアップファイルを確認してください。');
+          return;
+        }
+        pendingRestore = { records: newRecords, settings: Array.isArray(data) ? null : data.settings };
+        restoreInfoEl.textContent = '読み込む記録：' + newRecords.length + '件／現在の記録：' + records.length + '件';
+        show('restore');
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('restoreBtn').addEventListener('click', function() {
+      if (!pendingRestore) return;
+      records = pendingRestore.records;
+      localStorage.setItem('records', JSON.stringify(records));
+      if (pendingRestore.settings && typeof pendingRestore.settings === 'object') {
+        settings = pendingRestore.settings;
+        applyDefaults();
+        saveSettings();
+        refreshSettingsUI();
+      }
+      pendingRestore = null;
+      draw();
+      show('settings');
+    });
+    document.getElementById('restoreBackBtn').addEventListener('click', function() {
+      pendingRestore = null;
+      show('settings');
     });
   </script>
   <script>
