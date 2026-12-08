@@ -235,6 +235,7 @@
     });
 
     deleteAllBtn.addEventListener('click', function() {
+      if (!confirm('全ての記録を削除しますか？データは復元できません。')) return;
       records = [];
       localStorage.setItem('records',JSON.stringify(records));
       draw();
