@@ -144,6 +144,17 @@
       background: rgba(255, 255, 255, 0.6);
       margin-top: 12px;
     }
+    .backRow {
+      margin: 2px 0 4px;
+    }
+    .backBtn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: var(--ink);
+      padding: 6px 10px 6px 0;
+      cursor: pointer;
+    }
     button.danger.pageBtn {
       border-color: #f0caca;
     }
@@ -194,6 +205,7 @@
   </div>
 
   <div id="screenAppearance">
+    <div class="backRow"><button id="appearanceBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>外観</h2>
     <div class="card">
       <div class="row">
@@ -222,10 +234,10 @@
         </select>
       </div>
     </div>
-    <button id="appearanceBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenCycle">
+    <div class="backRow"><button id="cycleBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>周期設定</h2>
     <div class="card">
       <div class="row">
@@ -240,10 +252,10 @@
         <input type="number" id="setCycleDays" min="15" max="60">
       </div>
     </div>
-    <button id="cycleBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenPrivacySet">
+    <div class="backRow"><button id="privacySetBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>プライバシー</h2>
     <div class="card">
       <div class="row">
@@ -251,10 +263,10 @@
         <span class="note">準備中</span>
       </div>
     </div>
-    <button id="privacySetBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenData">
+    <div class="backRow"><button id="dataBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>データ管理</h2>
     <div class="card">
       <div class="row">
@@ -268,10 +280,10 @@
         <button id="toDeleteBtn" class="navRow danger"><span>記録をすべて削除</span><span class="chev">›</span></button>
       </div>
     </div>
-    <button id="dataBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenSupport">
+    <div class="backRow"><button id="supportBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>サポート</h2>
     <div class="card">
       <div class="row">
@@ -285,41 +297,40 @@
       </div>
     </div>
     <p class="note">報告のときは、記録の内容は書かないでください。</p>
-    <button id="supportBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenDelete">
+    <div class="backRow"><button id="backBtn" class="backBtn">‹ 戻る</button></div>
     <h2>記録の削除</h2>
     <p>すべての記録が消えます。削除した記録は復元できません。</p>
     <p>記録はこの端末の中にのみ保存されています。</p>
     <p id="recordCount"></p>
     <button id="deleteAllBtn" class="danger pageBtn">すべて削除する</button>
-    <button id="backBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenRestore">
+    <div class="backRow"><button id="restoreBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>記録の復元</h2>
     <p>現在の記録は、読み込む記録に置き換わります。</p>
     <p id="restoreInfo"></p>
     <button id="restoreBtn" class="danger pageBtn">復元する</button>
-    <button id="restoreBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenTerms">
+    <div class="backRow"><button id="termsBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>利用規約</h2>
     <p>本アプリは無料で提供されます。</p>
     <p>表示される予定日や時期は目安であり、医療的な診断や助言ではありません。</p>
     <p>記録はお使いの端末の中にのみ保存されます。端末を変えたりデータを消したりすると記録も消えます。</p>
     <p>アプリの内容は予告なく変更される場合があります。</p>
     <p>本アプリは現状のまま提供され、利用により生じた損害について責任を負いません。</p>
-    <button id="termsBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenPrivacy">
+    <div class="backRow"><button id="privacyBackBtn" class="backBtn">‹ 戻る</button></div>
     <h2>プライバシーポリシー</h2>
     <p>記録はお使いの端末の中にのみ保存され、外部に送信されることはありません。</p>
     <p>問題報告フォームで送信された内容は、アプリの改善のために使用します。フォームの取り扱いはGoogleのポリシーに従います。</p>
-    <button id="privacyBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <script>
