@@ -12,7 +12,7 @@
       margin: 0 auto;
       max-width: 480px;
       padding: 16px 16px 80px;
-      background: #fbf3d9;
+      background: #fffdf4;
     }
     nav {
       position: fixed;
@@ -49,8 +49,8 @@
       width: 100%;
       padding: 18px 0;
       font-size: 20px;
-      color: #4a3808;
-      background: #bea954;
+      color: #6b5510;
+      background: #ecd27a;
       border: none;
       border-radius: 12px;
     }
@@ -455,6 +455,7 @@
       updateSummaries();
       const theme = settings.colorMode === 'phase' ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
+      document.body.style.color = theme.body || theme.text;
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
       setThemeColorMeta(theme.btn);
@@ -464,12 +465,12 @@
     }
 
     const THEMES = {
-      yellow: { bg: '#fbf3d9', btn: '#bea954', text: '#4a3808' },
-      pink: { bg: '#fae7e4', btn: '#e0a198', text: '#5f2721' },
-      blue: { bg: '#eef6fb', btn: '#7fb3d9', text: '#173f57' },
-      green: { bg: '#eff7ee', btn: '#8fbf88', text: '#274d22' },
-      purple: { bg: '#f3eefb', btn: '#a58fd4', text: '#3d2b5c' },
-      monotone: { bg: '#f2f2f2', btn: '#707070', text: '#ffffff' }
+      yellow: { bg: '#fffdf4', btn: '#ecd27a', text: '#6b5510', body: '#6b5510' },
+      pink: { bg: '#fff7f9', btn: '#f4b8c6', text: '#7a3a4d', body: '#7a3a4d' },
+      blue: { bg: '#f4fafd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75' },
+      green: { bg: '#f5fbf3', btn: '#a9d8a4', text: '#356030', body: '#356030' },
+      purple: { bg: '#f9f5fd', btn: '#c4aee8', text: '#4c3670', body: '#4c3670' },
+      monotone: { bg: '#f8f8f8', btn: '#8a8a8a', text: '#ffffff', body: '#333333' }
     };
     function baseTheme() {
       return THEMES[settings.theme] || THEMES.yellow;
@@ -477,14 +478,14 @@
 
     function phaseColor() {
       if (records.length === 0) return baseTheme();
-      if (isPeriod()) return { bg: '#fae7e4', btn: '#e0a198', text: '#5f2721' };
+      if (isPeriod()) return { bg: '#fdf1f4', btn: '#f0a8bc', text: '#7a3a4d', body: '#7a3a4d' };
       const cycle = cycleDays();
       const next = addDays(records[records.length - 1].start, cycle);
       const left = diffDays(todayStr(), next);
-      if (left <= 3) return { bg: '#faecd9', btn: '#e2ac6d', text: '#5f3a14' };
+      if (left <= 3) return { bg: '#fff6ec', btn: '#f2c094', text: '#7a4a1e', body: '#7a4a1e' };
       const ovulation = addDays(next, -14);
-      if (diffDays(ovulation, todayStr()) >= 0) return {bg:'#f9ecc0', btn: '#dbbc52', text: '#54450c' };
-      return { bg: '#e4f0f7', btn: '#9dc3dd', text: '#1f4258' };
+      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fffbe9', btn: '#ecd27a', text: '#6b5510', body: '#6b5510' };
+      return { bg: '#f0f8fd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75' };
     }
 
     btn.addEventListener('click', function () {
