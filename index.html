@@ -289,6 +289,25 @@
       text-align: right;
       padding: 6px 4px;
     }
+    #dayTemp {
+      width: 80px;
+      font-size: 16px;
+      color: var(--ink);
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 6px 4px;
+    }
+    #dayMemo {
+      flex: 1;
+      min-width: 0;
+      font-size: 16px;
+      color: var(--ink);
+      border: none;
+      background: transparent;
+      text-align: right;
+      padding: 6px 4px;
+    }
     #memoInput {
       flex: 1;
       min-width: 0;
@@ -513,6 +532,42 @@
     <ul id="history"></ul>
   </div>
 
+  <div id="screenDay">
+    <div class="backRow"><button id="dayBackBtn" class="backBtn">‹ 戻る</button></div>
+    <h2 id="dayTitle"></h2>
+    <div class="card">
+      <div class="row">
+        <span>生理</span>
+        <span id="dayPeriod"></span>
+      </div>
+      <div class="row">
+        <label for="dayTemp">体温</label>
+        <span><input type="number" id="dayTemp" step="0.01" inputmode="decimal" placeholder="36.50"> ℃</span>
+      </div>
+      <div class="row">
+        <span>経血量</span>
+        <span class="seg" id="daySegFlow">
+          <button type="button" class="segBtn" data-value="少ない">少ない</button>
+          <button type="button" class="segBtn" data-value="普通">普通</button>
+          <button type="button" class="segBtn" data-value="多い">多い</button>
+        </span>
+      </div>
+      <div class="row">
+        <span>痛み</span>
+        <span class="seg" id="daySegPain">
+          <button type="button" class="segBtn" data-value="なし">なし</button>
+          <button type="button" class="segBtn" data-value="少し">少し</button>
+          <button type="button" class="segBtn" data-value="つらい">つらい</button>
+        </span>
+      </div>
+      <div class="row">
+        <label for="dayMemo">メモ</label>
+        <input type="text" id="dayMemo" placeholder="一言メモ">
+      </div>
+    </div>
+    <p class="note">この日の記録を見たり、直したりできます。</p>
+  </div>
+
   <div id="screenSettings">
     <h2>設定</h2>
     <div class="card">
@@ -710,6 +765,7 @@
     const emptyEl = document.getElementById('empty');
     const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
+    const screenDay = document.getElementById('screenDay');
     const screenSettings = document.getElementById('screenSettings');
     const screenAppearance = document.getElementById('screenAppearance');
     const screenCycle = document.getElementById('screenCycle');
@@ -860,16 +916,19 @@
       return daily[todayStr()] || {};
     }
 
-    function setDailyField(key, value) {
-      const t = todayStr();
-      if (!daily[t]) daily[t] = {};
+    function setDailyFieldFor(dateStr, key, value) {
+      if (!daily[dateStr]) daily[dateStr] = {};
       if (value === null || value === undefined || value === '') {
-        delete daily[t][key];
+        delete daily[dateStr][key];
       } else {
-        daily[t][key] = value;
+        daily[dateStr][key] = value;
       }
-      if (Object.keys(daily[t]).length === 0) delete daily[t];
+      if (Object.keys(daily[dateStr]).length === 0) delete daily[dateStr];
       localStorage.setItem('daily', JSON.stringify(daily));
+    }
+
+    function setDailyField(key, value) {
+      setDailyFieldFor(todayStr(), key, value);
     }
 
     function renderSeg(segEl, value) {
@@ -925,6 +984,63 @@
     }
     segWire(segFlow, 'flow');
     segWire(segPain, 'pain');
+
+    const dayTitleEl = document.getElementById('dayTitle');
+    const dayPeriodEl = document.getElementById('dayPeriod');
+    const dayTempEl = document.getElementById('dayTemp');
+    const dayMemoEl = document.getElementById('dayMemo');
+    const daySegFlowEl = document.getElementById('daySegFlow');
+    const daySegPainEl = document.getElementById('daySegPain');
+    let selectedDay = todayStr();
+
+    function renderDay() {
+      const parts = selectedDay.split('-');
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const wd = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
+      dayTitleEl.textContent = Number(parts[1]) + '月' + Number(parts[2]) + '日（' + wd + '）';
+      dayPeriodEl.textContent = isPeriodDay(selectedDay) ? 'あり' : (isPredictedDay(selectedDay) ? '予定' : 'なし');
+      const e = daily[selectedDay] || {};
+      dayTempEl.value = (e.temp !== undefined ? e.temp : '');
+      dayMemoEl.value = (e.memo || '');
+      renderSeg(daySegFlowEl, e.flow);
+      renderSeg(daySegPainEl, e.pain);
+    }
+
+    function openDay(str) {
+      selectedDay = str;
+      renderDay();
+      show('day');
+    }
+
+    document.getElementById('dayBackBtn').addEventListener('click', function() { show('calendar'); });
+
+    dayTempEl.addEventListener('input', function() {
+      const v = parseFloat(dayTempEl.value);
+      if (dayTempEl.value === '' || isNaN(v)) {
+        setDailyFieldFor(selectedDay, 'temp', null);
+      } else {
+        setDailyFieldFor(selectedDay, 'temp', Math.round(v * 100) / 100);
+      }
+    });
+
+    dayMemoEl.addEventListener('input', function() {
+      setDailyFieldFor(selectedDay, 'memo', dayMemoEl.value);
+    });
+
+    function daySegWire(segEl, key) {
+      const btns = segEl.children;
+      for (let i = 0; i < btns.length; i++) {
+        (function(b) {
+          b.addEventListener('click', function() {
+            const cur = (daily[selectedDay] || {})[key];
+            setDailyFieldFor(selectedDay, key, cur === b.dataset.value ? null : b.dataset.value);
+            renderDay();
+          });
+        })(btns[i]);
+      }
+    }
+    daySegWire(daySegFlowEl, 'flow');
+    daySegWire(daySegPainEl, 'pain');
 
     const calTitleEl = document.getElementById('calTitle');
     const calWeekEl = document.getElementById('calWeek');
@@ -1023,7 +1139,26 @@
         if (str === todayStr()) btn.classList.add('today');
         if (daily[str]) btn.classList.add('hasDaily');
         (function(dateStr) {
-          btn.addEventListener('click', function() { toggleDay(dateStr); });
+          let pressTimer = null;
+          let longPressed = false;
+          btn.addEventListener('pointerdown', function() {
+            longPressed = false;
+            pressTimer = setTimeout(function() {
+              longPressed = true;
+              openDay(dateStr);
+            }, 550);
+          });
+          function cancelPress() {
+            if (pressTimer !== null) { clearTimeout(pressTimer); pressTimer = null; }
+          }
+          btn.addEventListener('pointerup', cancelPress);
+          btn.addEventListener('pointerleave', cancelPress);
+          btn.addEventListener('pointercancel', cancelPress);
+          btn.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+          btn.addEventListener('click', function() {
+            if (longPressed) { longPressed = false; return; }
+            toggleDay(dateStr);
+          });
         })(str);
         calGridEl.appendChild(btn);
       }
@@ -1144,6 +1279,7 @@
     function show(screen) {
       screenHome.style.display = screen === 'home' ? '' : 'none';
       screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
+      screenDay.style.display = screen === 'day' ? '' : 'none';
       screenSettings.style.display = screen === 'settings' ? '' : 'none';
       screenAppearance.style.display = screen === 'appearance' ? '' : 'none';
       screenCycle.style.display = screen === 'cycle' ? '' : 'none';
@@ -1156,14 +1292,15 @@
       screenTerms.style.display = screen === 'terms' ? '' : 'none';
       screenPrivacy.style.display = screen === 'privacy' ? '' : 'none';
       document.getElementById('tabHome').className = screen === 'home' ? 'active' : '';
-      document.getElementById('tabCalendar').className = screen === 'calendar' ? 'active' : '';
-      document.getElementById('tabSettings').className = (screen === 'home' || screen === 'calendar') ? '' : 'active';
+      document.getElementById('tabCalendar').className = (screen === 'calendar' || screen === 'day') ? 'active' : '';
+      document.getElementById('tabSettings').className = (screen === 'home' || screen === 'calendar' || screen === 'day') ? '' : 'active';
       localStorage.setItem('lastScreen', screen);
     }
 
     (function() {
       let last = localStorage.getItem('lastScreen');
       if (last === 'delete' || last === 'restore') last = 'data';
+      if (last === 'day') last = 'calendar';
       const valid = ['home', 'calendar', 'settings', 'appearance', 'cycle', 'items', 'privacySet', 'data', 'support', 'terms', 'privacy'];
       show(valid.indexOf(last) >= 0 ? last : 'home');
     })();
