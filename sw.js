@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monthly-memo-v9';
+const CACHE_NAME = 'monthly-memo-v10';
 const THEME_CACHE = 'yuragi-theme';
 const APP_SHELL = [
   './',
@@ -46,8 +46,8 @@ async function themedManifest() {
     scope: '.',
     display: 'standalone',
     lang: 'ja',
-    background_color: '#fbf3d9',
-    theme_color: '#bea954',
+    background_color: '#fffdf4',
+    theme_color: '#ecd27a',
     icons: [
       { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
