@@ -59,16 +59,95 @@
       margin: 12px 0 20px;
     }
     #toggleBtn {
-      width: 100%;
-      padding: 18px 0;
+      display: block;
+      width: 72%;
+      margin: 24px auto 0;
+      padding: 16px 0;
       font-size: 20px;
       color: #6b5510;
       background: #ecd27a;
       border: none;
-      border-radius: 12px;
+      border-radius: 999px;
+    }
+    .ringWrap {
+      position: relative;
+      width: min(76vw, 300px);
+      margin: 8px auto 4px;
+    }
+    .ringSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: rotate(-90deg);
+    }
+    .ringTrack {
+      fill: none;
+      stroke: rgba(0, 0, 0, 0.06);
+      stroke-width: 11;
+    }
+    .ringArc {
+      fill: none;
+      stroke: #f0a8bc;
+      stroke-width: 11;
+      stroke-linecap: round;
+    }
+    .ringBadge {
+      position: absolute;
+      left: 81%;
+      top: 19%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #f0a8bc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .ringCenter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .ringLabel {
+      font-size: 15px;
+      color: var(--sub);
+    }
+    .ringDate {
+      font-size: 38px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .ringSub {
+      font-size: 14px;
+      color: var(--sub);
+    }
+    .ringPhase {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-top: 4px;
     }
     #prediction {
       cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+      color: var(--sub);
+      margin: 6px 0 0;
+    }
+    #status {
+      text-align: center;
+      font-size: 13px;
+      color: var(--sub);
     }
     .cardTitle {
       font-size: 14px;
@@ -344,12 +423,23 @@
   </nav>
 
   <div id="screenHome">
-    <h2>次回予定日</h2>
+    <div class="ringWrap">
+      <svg viewBox="0 0 200 200" class="ringSvg">
+        <circle cx="100" cy="100" r="88" class="ringTrack"></circle>
+        <circle cx="100" cy="100" r="88" class="ringArc" id="ringArc"></circle>
+      </svg>
+      <div class="ringBadge" id="ringBadge"></div>
+      <div class="ringCenter">
+        <div class="ringLabel">次回予定日</div>
+        <div class="ringDate" id="ringDate">--</div>
+        <div class="ringSub" id="ringSub"></div>
+        <div class="ringPhase" id="ringPhase"></div>
+      </div>
+    </div>
     <p id="prediction">--</p>
 
     <button id="toggleBtn">生理が来た</button>
     <p id="status"></p>
-    <p id="phase"></p>
 
     <div class="cardTitle" id="todayTitle">今日の記録</div>
     <div id="todayCard" class="card">
@@ -593,7 +683,11 @@
     const screenPrivacy = document.getElementById('screenPrivacy');
     const recordCountEl = document.getElementById('recordCount');
     const restoreInfoEl = document.getElementById('restoreInfo');
-    const phaseEl = document.getElementById('phase');
+    const ringArcEl = document.getElementById('ringArc');
+    const ringBadgeEl = document.getElementById('ringBadge');
+    const ringDateEl = document.getElementById('ringDate');
+    const ringSubEl = document.getElementById('ringSub');
+    const ringPhaseEl = document.getElementById('ringPhase');
     let records = JSON.parse(localStorage.getItem('records') || '[]');
     let settings = JSON.parse(localStorage.getItem('settings') || '{}');
     let daily = JSON.parse(localStorage.getItem('daily') || '{}');
@@ -673,6 +767,47 @@
       const ovulation = addDays(next, -14);
       if (diffDays(ovulation, todayStr()) >= 0) return'黄体期（あと' + left + '日）';
       return '卵胞期（あと' + left + '日）';
+    }
+
+    function phaseShort() {
+      if (records.length === 0) return '';
+      if (isPeriod()) return '生理中';
+      const last = records[records.length - 1];
+      const next = addDays(last.start, cycleDays());
+      const left = diffDays(todayStr(), next);
+      if (left < 0) return '予定日を過ぎています';
+      if (left <= 3) return '生理が近い時期';
+      const ovulation = addDays(next, -14);
+      if (diffDays(ovulation, todayStr()) >= 0) return '黄体期';
+      return '卵胞期';
+    }
+
+    function drawRing() {
+      const CIRC = 552.92;
+      const last = records[records.length - 1];
+      if (!last) {
+        ringArcEl.setAttribute('stroke-dasharray', '0 ' + CIRC);
+        ringBadgeEl.style.display = 'none';
+        ringDateEl.textContent = '--';
+        ringSubEl.textContent = '記録がまだありません';
+        ringPhaseEl.textContent = '';
+        return;
+      }
+      const cycle = cycleDays();
+      const dayOfCycle = diffDays(last.start, todayStr()) + 1;
+      const periodDays = last.end === null ? dayOfCycle : diffDays(last.start, last.end) + 1;
+      const frac = Math.min(periodDays, cycle) / cycle;
+      ringArcEl.setAttribute('stroke-dasharray', (frac * CIRC) + ' ' + CIRC);
+      ringBadgeEl.style.display = '';
+      ringBadgeEl.textContent = dayOfCycle + '日目';
+      const next = addDays(last.start, cycle);
+      const parts = next.split('-');
+      ringDateEl.textContent = Number(parts[1]) + '月' + Number(parts[2]) + '日';
+      const left = diffDays(todayStr(), next);
+      if (left > 0) ringSubEl.textContent = 'あと' + left + '日';
+      else if (left === 0) ringSubEl.textContent = 'きょうが予定日';
+      else ringSubEl.textContent = Math.abs(left) + '日過ぎています';
+      ringPhaseEl.textContent = phaseShort();
     }
 
     const tempInput = document.getElementById('tempInput');
@@ -907,7 +1042,7 @@
         }
         historyEl.appendChild(li);
       }
-      phaseEl.textContent = phaseText();
+      drawRing();
       updateSummaries();
       renderToday();
       drawCalendar();
