@@ -221,6 +221,38 @@
     .switch:checked::after {
       left: 21px;
     }
+    #history {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #history li {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+    .themeCircles {
+      display: inline-flex;
+      gap: 8px;
+    }
+    .themeCircle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .themeCircle.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7) inset;
+    }
+    .themeCircles.disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
     button.danger.pageBtn {
       border-color: #f0caca;
     }
@@ -312,15 +344,15 @@
         </select>
       </div>
       <div class="row">
-        <label for="setTheme">テーマ</label>
-        <select id="setTheme">
-          <option value="yellow">きいろ</option>
-          <option value="pink">ピンク</option>
-          <option value="blue">みずいろ</option>
-          <option value="green">みどり</option>
-          <option value="purple">むらさき</option>
-          <option value="monotone">モノトーン</option>
-        </select>
+        <span>テーマ</span>
+        <span class="themeCircles" id="themeCircles">
+          <button type="button" class="themeCircle" data-theme="yellow" title="きいろ" style="background:#ecd27a"></button>
+          <button type="button" class="themeCircle" data-theme="pink" title="ピンク" style="background:#f4b8c6"></button>
+          <button type="button" class="themeCircle" data-theme="blue" title="みずいろ" style="background:#a8d4ec"></button>
+          <button type="button" class="themeCircle" data-theme="green" title="みどり" style="background:#a9d8a4"></button>
+          <button type="button" class="themeCircle" data-theme="purple" title="むらさき" style="background:#c4aee8"></button>
+          <button type="button" class="themeCircle" data-theme="monotone" title="モノトーン" style="background:#8a8a8a"></button>
+        </span>
       </div>
       <div class="row">
         <label for="setWeekStart">週の始まり</label>
@@ -753,9 +785,15 @@
       document.getElementById('tabHome').className = screen === 'home' ? 'active' : '';
       document.getElementById('tabCalendar').className = screen === 'calendar' ? 'active' : '';
       document.getElementById('tabSettings').className = (screen === 'home' || screen === 'calendar') ? '' : 'active';
+      localStorage.setItem('lastScreen', screen);
     }
 
-    show('home');
+    (function() {
+      let last = localStorage.getItem('lastScreen');
+      if (last === 'delete' || last === 'restore') last = 'data';
+      const valid = ['home', 'calendar', 'settings', 'appearance', 'cycle', 'items', 'privacySet', 'data', 'support', 'terms', 'privacy'];
+      show(valid.indexOf(last) >= 0 ? last : 'home');
+    })();
 
     document.getElementById('tabHome').addEventListener('click', function() { show('home')});
     document.getElementById('tabCalendar').addEventListener('click', function() { show('calendar')});
@@ -763,7 +801,7 @@
     
     draw();
 
-    const themeEl = document.getElementById('setTheme');
+    const themeCirclesEl = document.getElementById('themeCircles');
     const colorModeEl = document.getElementById('setColorMode');
     const weekStartEl = document.getElementById('setWeekStart');
     const cycleModeEl = document.getElementById('setCycleMode');
@@ -774,8 +812,15 @@
     const showMemoEl = document.getElementById('setShowMemo');
 
     function refreshSettingsUI() {
-      themeEl.value = settings.theme;
-      themeEl.disabled = settings.colorMode === 'phase';
+      const circles = themeCirclesEl.children;
+      for (let i = 0; i < circles.length; i++) {
+        if (circles[i].dataset && circles[i].dataset.theme === settings.theme) {
+          circles[i].classList.add('selected');
+        } else {
+          circles[i].classList.remove('selected');
+        }
+      }
+      themeCirclesEl.className = settings.colorMode === 'phase' ? 'themeCircles disabled' : 'themeCircles';
       colorModeEl.value = settings.colorMode;
       weekStartEl.value = settings.weekStart;
       cycleModeEl.value = settings.cycleMode;
@@ -793,11 +838,19 @@
       localStorage.setItem('settings', JSON.stringify(settings));
     }
 
-    themeEl.addEventListener('change', function() {
-      settings.theme = themeEl.value;
-      saveSettings();
-      draw();
-    });
+    (function() {
+      const circles = themeCirclesEl.children;
+      for (let i = 0; i < circles.length; i++) {
+        (function(c) {
+          c.addEventListener('click', function() {
+            settings.theme = c.dataset.theme;
+            saveSettings();
+            refreshSettingsUI();
+            draw();
+          });
+        })(circles[i]);
+      }
+    })();
 
     colorModeEl.addEventListener('change', function() {
       settings.colorMode = colorModeEl.value;
