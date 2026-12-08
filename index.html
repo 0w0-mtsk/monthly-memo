@@ -72,7 +72,7 @@
     .ringWrap {
       position: relative;
       width: min(76vw, 300px);
-      margin: 7vh auto 4px;
+      margin: 10vh auto 4px;
     }
     .ringSvg {
       width: 100%;
@@ -815,7 +815,7 @@
       const CIRC = 552.92;
       const last = records[records.length - 1];
       if (!last) {
-        ringArcEl.setAttribute('stroke-dasharray', '0 ' + CIRC);
+        ringArcEl.style.display = 'none';
         ringBadgeEl.style.display = 'none';
         ringDateEl.textContent = '--';
         ringSubEl.textContent = '記録がまだありません';
@@ -826,6 +826,7 @@
       const dayOfCycle = diffDays(last.start, todayStr()) + 1;
       const periodDays = last.end === null ? dayOfCycle : diffDays(last.start, last.end) + 1;
       const frac = Math.min(periodDays, cycle) / cycle;
+      ringArcEl.style.display = frac > 0 ? '' : 'none';
       ringArcEl.setAttribute('stroke-dasharray', (frac * CIRC) + ' ' + CIRC);
       ringBadgeEl.style.display = '';
       ringBadgeEl.innerHTML = cycle + '日<span>周期</span>';
@@ -1062,7 +1063,9 @@
       }
       if (records.length === 0) {
         predEl.textContent = '--';
+        predEl.style.display = 'none';
       } else {
+        predEl.style.display = '';
         const lastStart = records[records.length - 1].start;
         predEl.textContent = addDays(lastStart, cycleDays()) + ' ' + cycleLabel();
       }
