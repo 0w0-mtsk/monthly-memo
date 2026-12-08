@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>monthly-memo</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#bea954">
+  <meta name="theme-color" content="#ffffff">
   <style>
     body {
       font-family: sans-serif;
@@ -29,8 +29,21 @@
       flex: 1;
       padding: 14px 0;
       font-size: 16px;
+      color: #999999;
       background: none;
       border: none;
+    }
+    nav button.active {
+      color: #222222;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 8px 0 16px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 8px 0 12px;
     }
     #toggleBtn {
       width: 100%;
@@ -53,6 +66,7 @@
       background: #ffffff;
       border-radius: 16px;
       padding: 4px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
     .row {
       display: flex;
@@ -64,13 +78,37 @@
     .row + .row {
       border-top: 1px solid #eeeeee;
     }
-    .row select, .row input[type="number"] {
+    .row select {
       font-size: 16px;
-      padding: 6px 8px;
-      border: 1px solid #dddddd;
-      border-radius: 8px;
-      background: #ffffff;
-      max-width: 55%;
+      color: #555555;
+      border: none;
+      background: transparent;
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 6px 20px 6px 8px;
+      text-align: right;
+      max-width: 60%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right center;
+    }
+    .row input[type="number"] {
+      font-size: 16px;
+      color: #555555;
+      border: none;
+      background: transparent;
+      text-align: right;
+      width: 70px;
+      padding: 6px 4px;
+    }
+    .summary {
+      color: #999999;
+      font-size: 14px;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .chev {
+      color: #c4c4c4;
     }
     .row select:disabled, .row input:disabled {
       opacity: 0.4;
@@ -135,7 +173,27 @@
 
   <div id="screenSettings">
     <h2>設定</h2>
-    <h3 class="cardTitle">外観</h3>
+    <div class="card">
+      <div class="row">
+        <button id="toAppearanceBtn" class="navRow"><span>外観</span><span><span class="summary" id="sumAppearance"></span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
+        <button id="toCycleBtn" class="navRow"><span>周期設定</span><span><span class="summary" id="sumCycle"></span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
+        <button id="toPrivacySetBtn" class="navRow"><span>プライバシー</span><span><span class="summary">準備中</span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
+        <button id="toDataBtn" class="navRow"><span>データ管理</span><span><span class="summary" id="sumData"></span><span class="chev">›</span></span></button>
+      </div>
+      <div class="row">
+        <button id="toSupportBtn" class="navRow"><span>サポート</span><span class="chev">›</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenAppearance">
+    <h2>外観</h2>
     <div class="card">
       <div class="row">
         <label for="setColorMode">色の決め方</label>
@@ -163,7 +221,11 @@
         </select>
       </div>
     </div>
-    <h3 class="cardTitle">周期設定</h3>
+    <button id="appearanceBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenCycle">
+    <h2>周期設定</h2>
     <div class="card">
       <div class="row">
         <label for="setCycleMode">周期の決め方</label>
@@ -177,39 +239,52 @@
         <input type="number" id="setCycleDays" min="15" max="60">
       </div>
     </div>
-    <h3 class="cardTitle">プライバシー</h3>
+    <button id="cycleBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenPrivacySet">
+    <h2>プライバシー</h2>
     <div class="card">
       <div class="row">
         <span>PINロック</span>
         <span class="note">準備中</span>
       </div>
     </div>
-    <h3 class="cardTitle">データ管理</h3>
+    <button id="privacySetBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenData">
+    <h2>データ管理</h2>
     <div class="card">
       <div class="row">
-        <button id="exportBtn" class="navRow">記録を書き出す <span>›</span></button>
+        <button id="exportBtn" class="navRow"><span>記録を書き出す</span><span class="chev">›</span></button>
       </div>
       <div class="row">
-        <button id="importBtn" class="navRow">記録を読み込む <span>›</span></button>
+        <button id="importBtn" class="navRow"><span>記録を読み込む</span><span class="chev">›</span></button>
         <input type="file" id="importFile" accept=".json" hidden>
       </div>
       <div class="row">
-        <button id="toDeleteBtn" class="navRow">記録をすべて削除 <span>›</span></button>
+        <button id="toDeleteBtn" class="navRow danger"><span>記録をすべて削除</span><span class="chev">›</span></button>
       </div>
     </div>
-    <h3 class="cardTitle">サポート</h3>
+    <button id="dataBackBtn" class="pageBtn">戻る</button>
+  </div>
+
+  <div id="screenSupport">
+    <h2>サポート</h2>
     <div class="card">
       <div class="row">
-        <a class="navRow" href="フォームのURL" target="_blank" rel="noopener">問題を報告 <span>›</span></a>
+        <a class="navRow" href="フォームのURL" target="_blank" rel="noopener"><span>問題を報告</span><span class="chev">›</span></a>
       </div>
       <div class="row">
-        <button id="toTermsBtn" class="navRow">利用規約 <span>›</span></button>
+        <button id="toTermsBtn" class="navRow"><span>利用規約</span><span class="chev">›</span></button>
       </div>
       <div class="row">
-        <button id="toPrivacyBtn" class="navRow">プライバシーポリシー <span>›</span></button>
+        <button id="toPrivacyBtn" class="navRow"><span>プライバシーポリシー</span><span class="chev">›</span></button>
       </div>
     </div>
     <p class="note">報告のときは、記録の内容は書かないでください。</p>
+    <button id="supportBackBtn" class="pageBtn">戻る</button>
   </div>
 
   <div id="screenDelete">
@@ -256,6 +331,11 @@
     const screenHome = document.getElementById('screenHome');
     const screenCalendar = document.getElementById('screenCalendar');
     const screenSettings = document.getElementById('screenSettings');
+    const screenAppearance = document.getElementById('screenAppearance');
+    const screenCycle = document.getElementById('screenCycle');
+    const screenPrivacySet = document.getElementById('screenPrivacySet');
+    const screenData = document.getElementById('screenData');
+    const screenSupport = document.getElementById('screenSupport');
     const screenDelete = document.getElementById('screenDelete');
     const screenRestore = document.getElementById('screenRestore');
     const screenTerms = document.getElementById('screenTerms');
@@ -303,6 +383,14 @@
         return Math.round(sum / (records.length - 1));
       }
       return 28;
+    }
+
+    const THEME_LABELS = { yellow: 'きいろ', pink: 'ピンク', blue: 'みずいろ', green: 'みどり', purple: 'むらさき', monotone: 'モノトーン' };
+
+    function updateSummaries() {
+      document.getElementById('sumAppearance').textContent = settings.colorMode === 'phase' ? '時期に合わせて変える' : (THEME_LABELS[settings.theme] || 'きいろ');
+      document.getElementById('sumCycle').textContent = settings.cycleMode === 'manual' ? '手動（' + settings.cycleDays + '日）' : '自動（' + cycleDays() + '日）';
+      document.getElementById('sumData').textContent = records.length + '件';
     }
 
     function cycleLabel() {
@@ -355,6 +443,7 @@
         historyEl.appendChild(li);
       }
       phaseEl.textContent = phaseText();
+      updateSummaries();
       const theme = settings.colorMode === 'phase' ? phaseColor() : baseTheme();
       document.body.style.background = theme.bg;
       btn.style.background = theme.btn;
@@ -405,17 +494,25 @@
       records = [];
       localStorage.setItem('records',JSON.stringify(records));
       draw();
-      show('settings');
+      show('data');
     });
     
     function show(screen) {
       screenHome.style.display = screen === 'home' ? '' : 'none';
       screenCalendar.style.display = screen === 'calendar' ? '' : 'none';
       screenSettings.style.display = screen === 'settings' ? '' : 'none';
+      screenAppearance.style.display = screen === 'appearance' ? '' : 'none';
+      screenCycle.style.display = screen === 'cycle' ? '' : 'none';
+      screenPrivacySet.style.display = screen === 'privacySet' ? '' : 'none';
+      screenData.style.display = screen === 'data' ? '' : 'none';
+      screenSupport.style.display = screen === 'support' ? '' : 'none';
       screenDelete.style.display = screen === 'delete' ? '' : 'none';
       screenRestore.style.display = screen === 'restore' ? '' : 'none';
       screenTerms.style.display = screen === 'terms' ? '' : 'none';
       screenPrivacy.style.display = screen === 'privacy' ? '' : 'none';
+      document.getElementById('tabHome').className = screen === 'home' ? 'active' : '';
+      document.getElementById('tabCalendar').className = screen === 'calendar' ? 'active' : '';
+      document.getElementById('tabSettings').className = (screen === 'home' || screen === 'calendar') ? '' : 'active';
     }
 
     show('home');
@@ -440,6 +537,7 @@
       cycleModeEl.value = settings.cycleMode;
       cycleDaysEl.value = settings.cycleDays;
       cycleDaysEl.disabled = settings.cycleMode !== 'manual';
+      updateSummaries();
     }
     refreshSettingsUI();
 
@@ -484,17 +582,28 @@
       draw();
     });
 
-    predEl.addEventListener('click', function() { show('settings'); });
+    predEl.addEventListener('click', function() { show('cycle'); });
+
+    document.getElementById('toAppearanceBtn').addEventListener('click', function() { show('appearance'); });
+    document.getElementById('appearanceBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toCycleBtn').addEventListener('click', function() { show('cycle'); });
+    document.getElementById('cycleBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toPrivacySetBtn').addEventListener('click', function() { show('privacySet'); });
+    document.getElementById('privacySetBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toDataBtn').addEventListener('click', function() { show('data'); });
+    document.getElementById('dataBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('toSupportBtn').addEventListener('click', function() { show('support'); });
+    document.getElementById('supportBackBtn').addEventListener('click', function() { show('settings'); });
 
     document.getElementById('toDeleteBtn').addEventListener('click', function() {
       recordCountEl.textContent = '現在の記録：' + records.length + '件';
       show('delete');
     });
-    document.getElementById('backBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('backBtn').addEventListener('click', function() { show('data'); });
     document.getElementById('toTermsBtn').addEventListener('click', function() { show('terms'); });
-    document.getElementById('termsBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('termsBackBtn').addEventListener('click', function() { show('support'); });
     document.getElementById('toPrivacyBtn').addEventListener('click', function() { show('privacy'); });
-    document.getElementById('privacyBackBtn').addEventListener('click', function() { show('settings'); });
+    document.getElementById('privacyBackBtn').addEventListener('click', function() { show('support'); });
 
     document.getElementById('exportBtn').addEventListener('click', function() {
       const data = { app: 'monthly-memo', version: 1, records: records, settings: settings };
@@ -551,11 +660,11 @@
       }
       pendingRestore = null;
       draw();
-      show('settings');
+      show('data');
     });
     document.getElementById('restoreBackBtn').addEventListener('click', function() {
       pendingRestore = null;
-      show('settings');
+      show('data');
     });
   </script>
   <script>
