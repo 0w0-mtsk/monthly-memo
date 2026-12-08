@@ -1,11 +1,11 @@
-const CACHE_NAME = 'monthly-memo-v23';
+const CACHE_NAME = 'monthly-memo-v24';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './yusei-magic.woff2'
+  './noto-sans-jp.woff2'
 ];
 
 self.addEventListener('install', (event) => {
