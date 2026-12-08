@@ -579,6 +579,17 @@
         <label for="setCycleDays">手動の周期（日）</label>
         <input type="number" id="setCycleDays" min="15" max="60">
       </div>
+      <div class="row">
+        <label for="setPeriodMode">生理の長さの決め方</label>
+        <select id="setPeriodMode">
+          <option value="auto">自動（記録から計算）</option>
+          <option value="manual">手動</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="setPeriodDays">手動の長さ（日）</label>
+        <input type="number" id="setPeriodDays" min="1" max="14">
+      </div>
     </div>
   </div>
 
@@ -720,6 +731,8 @@
       if (settings.weekStart === undefined) settings.weekStart = 'sun';
       if (settings.cycleMode === undefined) settings.cycleMode = 'auto';
       if (settings.cycleDays === undefined) settings.cycleDays = 28;
+      if (settings.periodMode === undefined) settings.periodMode = 'auto';
+      if (settings.periodDays === undefined) settings.periodDays = 5;
       if (settings.showTemp === undefined) settings.showTemp = false;
       if (settings.showFlow === undefined) settings.showFlow = false;
       if (settings.showPain === undefined) settings.showPain = false;
@@ -762,7 +775,7 @@
 
     function updateSummaries() {
       document.getElementById('sumAppearance').textContent = settings.colorMode === 'phase' ? '時期に合わせて変える' : (THEME_LABELS[settings.theme] || 'きいろ');
-      document.getElementById('sumCycle').textContent = settings.cycleMode === 'manual' ? '手動（' + settings.cycleDays + '日）' : '自動（' + cycleDays() + '日）';
+      document.getElementById('sumCycle').textContent = (settings.cycleMode === 'manual' ? '手動（' + settings.cycleDays + '日）' : '自動（' + cycleDays() + '日）') + '・生理' + periodLength() + '日';
       document.getElementById('sumData').textContent = records.length + '件';
       const itemNames = [];
       if (settings.showTemp) itemNames.push('体温');
@@ -915,6 +928,7 @@
     let calMonth = new Date().getMonth();
 
     function periodLength() {
+      if (settings.periodMode === 'manual') return settings.periodDays;
       const done = records.filter(function(r) { return r.end !== null; });
       if (done.length === 0) return 5;
       let sum = 0;
@@ -1168,6 +1182,8 @@
     const weekStartEl = document.getElementById('setWeekStart');
     const cycleModeEl = document.getElementById('setCycleMode');
     const cycleDaysEl = document.getElementById('setCycleDays');
+    const periodModeEl = document.getElementById('setPeriodMode');
+    const periodDaysEl = document.getElementById('setPeriodDays');
     const showTempEl = document.getElementById('setShowTemp');
     const showFlowEl = document.getElementById('setShowFlow');
     const showPainEl = document.getElementById('setShowPain');
@@ -1188,6 +1204,9 @@
       cycleModeEl.value = settings.cycleMode;
       cycleDaysEl.value = settings.cycleDays;
       cycleDaysEl.disabled = settings.cycleMode !== 'manual';
+      periodModeEl.value = settings.periodMode;
+      periodDaysEl.value = settings.periodDays;
+      periodDaysEl.disabled = settings.periodMode !== 'manual';
       showTempEl.checked = settings.showTemp;
       showFlowEl.checked = settings.showFlow;
       showPainEl.checked = settings.showPain;
@@ -1241,6 +1260,24 @@
       if (days > 60) days = 60;
       settings.cycleDays = days;
       cycleDaysEl.value = days;
+      saveSettings();
+      draw();
+    });
+
+    periodModeEl.addEventListener('change', function() {
+      settings.periodMode = periodModeEl.value;
+      saveSettings();
+      refreshSettingsUI();
+      draw();
+    });
+
+    periodDaysEl.addEventListener('change', function() {
+      let days = parseInt(periodDaysEl.value, 10);
+      if (isNaN(days)) days = settings.periodDays;
+      if (days < 1) days = 1;
+      if (days > 14) days = 14;
+      settings.periodDays = days;
+      periodDaysEl.value = days;
       saveSettings();
       draw();
     });
