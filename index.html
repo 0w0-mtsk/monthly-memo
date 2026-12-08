@@ -400,10 +400,12 @@
     .calDay.predicted::before {
       content: '';
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 15%;
-      bottom: 15%;
+      left: 50%;
+      top: 50%;
+      width: 36px;
+      height: 36px;
+      margin: -18px 0 0 -18px;
+      border-radius: 50%;
       z-index: -1;
     }
     .calDay.period::before {
@@ -411,16 +413,6 @@
     }
     .calDay.predicted::before {
       background: #fbe3ea;
-    }
-    .calDay.bandStart::before {
-      left: 12%;
-      border-top-left-radius: 999px;
-      border-bottom-left-radius: 999px;
-    }
-    .calDay.bandEnd::before {
-      right: 12%;
-      border-top-right-radius: 999px;
-      border-bottom-right-radius: 999px;
     }
     .calDay.today {
       font-weight: 700;
@@ -1030,16 +1022,8 @@
         btn.textContent = d.getDate();
         btn.dataset.date = str;
         if (d.getMonth() !== calMonth) btn.classList.add('other');
-        const col = i % 7;
-        if (isPeriodDay(str)) {
-          btn.classList.add('period');
-          if (!isPeriodDay(addDays(str, -1))) btn.classList.add('bandStart');
-          if (!isPeriodDay(addDays(str, 1))) btn.classList.add('bandEnd');
-        } else if (isPredictedDay(str)) {
-          btn.classList.add('predicted');
-          if (!isPredictedDay(addDays(str, -1))) btn.classList.add('bandStart');
-          if (!isPredictedDay(addDays(str, 1))) btn.classList.add('bandEnd');
-        }
+        if (isPeriodDay(str)) btn.classList.add('period');
+        else if (isPredictedDay(str)) btn.classList.add('predicted');
         if (str === todayStr()) btn.classList.add('today');
         if (daily[str]) btn.classList.add('hasDaily');
         (function(dateStr) {
