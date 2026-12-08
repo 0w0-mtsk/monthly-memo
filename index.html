@@ -413,6 +413,15 @@
       return '卵胞期（あと' + left + '日）';
     }
 
+    function setThemeColorMeta(color) {
+      const old = document.querySelector('meta[name="theme-color"]');
+      if (old) old.remove();
+      const m = document.createElement('meta');
+      m.name = 'theme-color';
+      m.content = color;
+      document.head.appendChild(m);
+    }
+
     function draw() {
       btn.textContent = isPeriod() ? '生理が終わった' : '生理が来た';
       const last = records[records.length - 1];
@@ -448,7 +457,10 @@
       document.body.style.background = theme.bg;
       btn.style.background = theme.btn;
       btn.style.color = theme.text;
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme.btn);
+      setThemeColorMeta(theme.btn);
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'theme', themeColor: theme.btn, backgroundColor: theme.bg });
+      }
     }
 
     const THEMES = {
