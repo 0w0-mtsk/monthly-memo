@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
   <style>
-    :root { --ink: #6b5510; --sub: #a08c4f; }
+    :root { --ink: #57430a; --sub: #8a7434; }
     body {
       font-family: sans-serif;
       margin: 0 auto;
@@ -465,12 +465,12 @@
     }
 
     const THEMES = {
-      yellow: { bg: '#fffdf4', btn: '#ecd27a', text: '#6b5510', body: '#6b5510', sub: '#a08c4f' },
-      pink: { bg: '#fff7f9', btn: '#f4b8c6', text: '#7a3a4d', body: '#7a3a4d', sub: '#b07a8c' },
-      blue: { bg: '#f4fafd', btn: '#a8d4ec', text: '#2c5a75', body: '#2c5a75', sub: '#7ba3ba' },
-      green: { bg: '#f5fbf3', btn: '#a9d8a4', text: '#356030', body: '#356030', sub: '#7fa87c' },
-      purple: { bg: '#f9f5fd', btn: '#c4aee8', text: '#4c3670', body: '#4c3670', sub: '#9783bd' },
-      monotone: { bg: '#f8f8f8', btn: '#8a8a8a', text: '#ffffff', body: '#333333', sub: '#999999' }
+      yellow: { bg: '#fffdf4', btn: '#ecd27a', text: '#57430a', body: '#57430a', sub: '#8a7434' },
+      pink: { bg: '#fff7f9', btn: '#f4b8c6', text: '#5e2438', body: '#5e2438', sub: '#96586e' },
+      blue: { bg: '#f4fafd', btn: '#a8d4ec', text: '#1d435c', body: '#1d435c', sub: '#5f869e' },
+      green: { bg: '#f5fbf3', btn: '#a9d8a4', text: '#274d22', body: '#274d22', sub: '#648a5e' },
+      purple: { bg: '#f9f5fd', btn: '#c4aee8', text: '#3a2760', body: '#3a2760', sub: '#7c66a8' },
+      monotone: { bg: '#f8f8f8', btn: '#8a8a8a', text: '#ffffff', body: '#222222', sub: '#777777' }
     };
     function baseTheme() {
       return THEMES[settings.theme] || THEMES.yellow;
@@ -478,14 +478,14 @@
 
     function phaseColor() {
       if (records.length === 0) return baseTheme();
-      if (isPeriod()) return { bg: '#fbe3ea', btn: '#e88aa5', text: '#6e2f44', body: '#6e2f44', sub: '#a86a7e' };
+      if (isPeriod()) return { bg: '#fdf1f4', btn: '#f0a8bc', text: '#5e2438', body: '#5e2438', sub: '#96586e' };
       const cycle = cycleDays();
       const next = addDays(records[records.length - 1].start, cycle);
       const left = diffDays(todayStr(), next);
-      if (left <= 3) return { bg: '#fdeeda', btn: '#eda76a', text: '#6e421a', body: '#6e421a', sub: '#a97c4c' };
+      if (left <= 3) return { bg: '#fff6ec', btn: '#f2c094', text: '#5f3a12', body: '#5f3a12', sub: '#9c6f3e' };
       const ovulation = addDays(next, -14);
-      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fdf3cf', btn: '#e3c558', text: '#5f4a0d', body: '#5f4a0d', sub: '#97833f' };
-      return { bg: '#e3f1fa', btn: '#7fbfe6', text: '#214e68', body: '#214e68', sub: '#6d97b0' };
+      if (diffDays(ovulation, todayStr()) >= 0) return { bg: '#fffbe9', btn: '#ecd27a', text: '#57430a', body: '#57430a', sub: '#8a7434' };
+      return { bg: '#f0f8fd', btn: '#a8d4ec', text: '#1d435c', body: '#1d435c', sub: '#5f869e' };
     }
 
     btn.addEventListener('click', function () {
